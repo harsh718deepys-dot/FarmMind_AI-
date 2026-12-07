@@ -1,99 +1,93 @@
-import React from 'react';
-import { Droplets, CheckCircle, Info } from 'lucide-react';
+import React, { useState } from 'react';
+import { CheckCircle, Search, BookOpen, FlaskConical } from 'lucide-react';
+import { KNOWLEDGE_BASE } from '../data/farmData';
+import { useFarmMind } from '../context/FarmMindContext';
+
+const FERTILIZER_SCHEDULE = {
+  Cotton: 'Basal: Vermicompost 500 kg + DAP 50 kg/acre | Flowering: Potash (MOP) 25 kg + Boron foliar 1 gm/L',
+  Maize: 'Basal: NPK 12:32:16 (50 kg/acre) + Zinc Sulphate 10 kg/acre | Knee-High: Urea 30 kg/acre',
+  Rice: 'Basal: DAP 40 kg + MOP 20 kg/acre | Tillering & Panicle: Split Urea 25 kg/acre + Silicon ash',
+};
 
 const BioKhaat = () => {
+  const { activeCrop } = useFarmMind();
+  const [selectedCrop, setSelectedCrop] = useState(activeCrop.name || 'Cotton');
+  const [kbQuery, setKbQuery] = useState('');
+
+  const filteredKB = KNOWLEDGE_BASE.filter(
+    (k) =>
+      k.title.toLowerCase().includes(kbQuery.toLowerCase()) ||
+      k.body.toLowerCase().includes(kbQuery.toLowerCase()) ||
+      k.category.toLowerCase().includes(kbQuery.toLowerCase())
+  );
+
   return (
-    <div className="p-4 md:p-8 max-w-5xl mx-auto space-y-6 animate-in fade-in duration-500 pb-24">
-      <div className="mb-8">
-        <h1 className="text-3xl font-extrabold text-gray-900">Bio-Khaat Advisor</h1>
-        <p className="text-gray-500 font-medium">Sustainable & organic fertilizer recommendations</p>
+    <div className="p-4 md:p-6 max-w-5xl mx-auto space-y-6 pb-24">
+      <div>
+        <h1 className="text-2xl md:text-3xl font-extrabold text-gray-900">Bio-Khaat, Fertilizer & Knowledge Base</h1>
+        <p className="text-sm text-gray-500">Organic formulations, crop-specific fertilizer guidance, and offline farming guides</p>
       </div>
 
-      <div className="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-gray-100 mb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Crop</label>
-            <select className="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-krishi-green">
-              <option>Tomato</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Crop Stage</label>
-            <select className="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-krishi-green">
-              <option>Vegetative Growth</option>
-              <option>Flowering</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Soil Type</label>
-            <select className="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-krishi-green">
-              <option>Black Soil</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Current Problem</label>
-            <select className="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-krishi-green">
-              <option>Slow Growth</option>
-              <option>Yellow Leaves</option>
-            </select>
-          </div>
+      {/* Fertilizer Recommendation */}
+      <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-bold text-gray-900 flex items-center gap-2">
+            <FlaskConical size={18} className="text-krishi-green" /> Crop-Specific Fertilizer Recommendation
+          </h2>
+          <select
+            value={selectedCrop}
+            onChange={(e) => setSelectedCrop(e.target.value)}
+            className="border border-gray-200 rounded-xl px-3 py-1.5 text-xs font-bold bg-krishi-cream"
+          >
+            <option value="Cotton">Cotton</option>
+            <option value="Maize">Maize</option>
+            <option value="Rice">Rice (Paddy)</option>
+          </select>
         </div>
-        <button className="w-full md:w-auto bg-krishi-green text-white font-bold py-2.5 px-8 rounded-xl hover:bg-krishi-green-dark transition-colors">
-          Get Recommendations
-        </button>
+        <div className="bg-krishi-green-light/40 border border-krishi-green-light rounded-2xl p-4 text-sm text-gray-800">
+          <strong className="text-krishi-green-dark">{selectedCrop} Schedule:</strong> {FERTILIZER_SCHEDULE[selectedCrop]}
+        </div>
       </div>
 
-      <h2 className="text-xl font-bold text-gray-900 mb-4">Recommended for You</h2>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-krishi-green-light/30 border border-krishi-green text-left p-6 rounded-3xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 bg-krishi-green text-white text-xs font-bold px-3 py-1 rounded-bl-xl">Top Match</div>
-          <h3 className="text-2xl font-bold text-krishi-green-dark mb-1">Vermicompost</h3>
-          <p className="text-sm font-medium text-gray-600 mb-4">Best for Vegetative Growth</p>
-          
-          <div className="space-y-4">
-            <div className="flex justify-between border-b border-krishi-green-light pb-2">
-              <span className="text-gray-600 text-sm">Application</span>
-              <span className="font-bold text-gray-900 text-sm">500 kg / acre</span>
-            </div>
-            <div>
-              <span className="text-gray-600 text-sm block mb-2">Benefits:</span>
-              <ul className="space-y-2">
-                <li className="flex items-start gap-2 text-sm text-gray-800 font-medium">
-                  <CheckCircle size={16} className="text-krishi-green mt-0.5" /> Improves soil health and structure
-                </li>
-                <li className="flex items-start gap-2 text-sm text-gray-800 font-medium">
-                  <CheckCircle size={16} className="text-krishi-green mt-0.5" /> Provides slow, steady nutrient release
-                </li>
-                <li className="flex items-start gap-2 text-sm text-gray-800 font-medium">
-                  <CheckCircle size={16} className="text-krishi-green mt-0.5" /> Increases beneficial microbial activity
-                </li>
-              </ul>
-            </div>
+      {/* Bio-Khaat Top Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="bg-krishi-green-light/30 border border-krishi-green p-5 rounded-3xl space-y-2">
+          <h3 className="text-lg font-bold text-krishi-green-dark">Vermicompost • 500 kg/acre</h3>
+          <p className="text-xs text-gray-700 flex items-center gap-1.5"><CheckCircle size={14} className="text-krishi-green" /> Improves soil aeration, water retention, and slow nutrient release.</p>
+        </div>
+        <div className="bg-white border border-gray-200 p-5 rounded-3xl space-y-2">
+          <h3 className="text-lg font-bold text-gray-900">Jeevamrut • 200 Litres/acre</h3>
+          <p className="text-xs text-gray-700 flex items-center gap-1.5"><CheckCircle size={14} className="text-krishi-green" /> Rapidly boosts beneficial soil microbes and fixes yellowing leaves.</p>
+        </div>
+      </div>
+
+      {/* Searchable Offline Farming Knowledge Base */}
+      <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 className="font-bold text-gray-900 flex items-center gap-2">
+            <BookOpen size={18} className="text-krishi-green" /> Offline Farming Knowledge Base
+          </h2>
+          <div className="relative">
+            <Search size={15} className="absolute left-3 top-2.5 text-gray-400" />
+            <input
+              value={kbQuery}
+              onChange={(e) => setKbQuery(e.target.value)}
+              placeholder="Search Jeevamrut, irrigation, pH..."
+              className="pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs w-full sm:w-64 focus:outline-none focus:border-krishi-green"
+            />
           </div>
         </div>
 
-        <div className="bg-white border border-gray-200 text-left p-6 rounded-3xl hover:border-krishi-green transition-colors">
-          <h3 className="text-xl font-bold text-gray-900 mb-1">Jeevamrut</h3>
-          <p className="text-sm font-medium text-gray-500 mb-4">Liquid Bio-Fertilizer</p>
-          
-          <div className="space-y-4">
-            <div className="flex justify-between border-b border-gray-100 pb-2">
-              <span className="text-gray-500 text-sm">Application</span>
-              <span className="font-bold text-gray-800 text-sm">200 Litres / acre</span>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {filteredKB.map((item) => (
+            <div key={item.id} className="p-4 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider bg-krishi-green-light text-krishi-green-dark px-2 py-0.5 rounded-full">
+                {item.category}
+              </span>
+              <h3 className="font-bold text-sm text-gray-900 pt-1">{item.title}</h3>
+              <p className="text-xs text-gray-600 leading-relaxed">{item.body}</p>
             </div>
-            <div>
-              <span className="text-gray-500 text-sm block mb-2">Benefits:</span>
-              <ul className="space-y-2">
-                <li className="flex items-start gap-2 text-sm text-gray-700">
-                  <CheckCircle size={16} className="text-krishi-green mt-0.5" /> Instant nutrient availability
-                </li>
-                <li className="flex items-start gap-2 text-sm text-gray-700">
-                  <CheckCircle size={16} className="text-krishi-green mt-0.5" /> Prevents fungal diseases in soil
-                </li>
-              </ul>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>

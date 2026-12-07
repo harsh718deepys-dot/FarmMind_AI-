@@ -1,21 +1,22 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { LayoutDashboard, Sprout, Stethoscope, CloudRain, MoreHorizontal } from 'lucide-react';
+import { useFarmMind } from '../../context/FarmMindContext';
 
 const BottomNav = () => {
   const location = useLocation();
+  const { t } = useFarmMind();
 
-  // Hide bottom nav on landing page and onboarding
   if (location.pathname === '/' || location.pathname === '/onboarding') {
     return null;
   }
 
   const mobileNavLinks = [
-    { name: 'Home', path: '/dashboard', icon: <LayoutDashboard size={24} /> },
-    { name: 'My Crop', path: '/my-crop', icon: <Sprout size={24} /> },
-    { name: 'Scan', path: '/disease-detection', icon: <Stethoscope size={24} />, special: true },
-    { name: 'Weather', path: '/weather', icon: <CloudRain size={24} /> },
-    { name: 'Menu', path: '/profile', icon: <MoreHorizontal size={24} /> },
+    { name: t('dashboard'), path: '/dashboard', icon: <LayoutDashboard size={22} /> },
+    { name: t('myCrop'), path: '/my-crop', icon: <Sprout size={22} /> },
+    { name: t('scan'), path: '/disease-detection', icon: <Stethoscope size={22} />, special: true },
+    { name: t('weather'), path: '/weather', icon: <CloudRain size={22} /> },
+    { name: 'Menu', path: '/profile', icon: <MoreHorizontal size={22} /> },
   ];
 
   return (
@@ -24,7 +25,7 @@ const BottomNav = () => {
         if (link.special) {
           return (
             <NavLink
-              key={link.name}
+              key={link.path}
               to={link.path}
               className="flex flex-col items-center justify-center w-16 -mt-6"
             >
@@ -38,7 +39,7 @@ const BottomNav = () => {
 
         return (
           <NavLink
-            key={link.name}
+            key={link.path}
             to={link.path}
             className={({ isActive }) =>
               `flex flex-col items-center justify-center w-16 h-full transition-colors ${
@@ -47,7 +48,7 @@ const BottomNav = () => {
             }
           >
             {link.icon}
-            <span className="text-[10px] mt-1">{link.name}</span>
+            <span className="text-[10px] mt-1 truncate max-w-[58px]">{link.name}</span>
           </NavLink>
         );
       })}

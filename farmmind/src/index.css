@@ -6,11 +6,48 @@
   --color-krishi-green-dark: #2E7D32;
   --color-krishi-cream: #FFFDF7;
   --color-krishi-gray: #F5F5F5;
+
+  --color-accent: #274E3D;
+  --color-light-primary: #012D1D;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #1B4332;
+  --color-light-on-primary-container: #86AF99;
+  --color-light-secondary: #526259;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #D5E7DB;
+  --color-light-on-secondary-container: #58685F;
+  --color-light-surface: #F9FAF6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F3F4F1;
+  --color-light-surface-container: #EEEEEB;
+  --color-light-on-surface: #1A1C1A;
+  --color-light-on-surface-variant: #414844;
+  --color-light-outline-variant: #C1C8C2;
+  --color-light-inverse-surface: #2F312F;
+  --color-light-scrim: #000000;
+
+  --font-display: "Wix Madefor Display", "Noto Sans Devanagari", sans-serif;
+  --font-title: "Instrument Sans", "Noto Sans Devanagari", sans-serif;
+  --font-body: "Instrument Sans", "Noto Sans Devanagari", sans-serif;
+  --font-label: "Instrument Sans", "Noto Sans Devanagari", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
 }
 
 @layer base {
   body {
-    background-color: var(--color-krishi-cream);
-    @apply text-gray-800;
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
   }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
 }

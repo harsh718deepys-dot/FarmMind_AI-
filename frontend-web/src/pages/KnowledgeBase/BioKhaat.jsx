@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { Container, Row, Col, Card, Form, Badge } from 'react-bootstrap';
 import { CheckCircle, Search, BookOpen, FlaskConical } from 'lucide-react';
 import { KNOWLEDGE_BASE } from '../../data/farmData';
 import { useFarmMind } from '../../context/FarmMindContext';
+import { SectionHeader } from '../../components/ui/FarmUI';
 
 const FERTILIZER_SCHEDULE = {
   Cotton: 'Basal: Vermicompost 500 kg + DAP 50 kg/acre | Flowering: Potash (MOP) 25 kg + Boron foliar 1 gm/L',
@@ -13,84 +15,98 @@ const BioKhaat = () => {
   const { activeCrop } = useFarmMind();
   const [selectedCrop, setSelectedCrop] = useState(activeCrop.name || 'Cotton');
   const [kbQuery, setKbQuery] = useState('');
+  const [category, setCategory] = useState('All');
 
-  const filteredKB = KNOWLEDGE_BASE.filter(
-    (k) =>
+  const categories = ['All', ...new Set(KNOWLEDGE_BASE.map((k) => k.category))];
+  const filteredKB = KNOWLEDGE_BASE.filter((k) => {
+    const matchesCat = category === 'All' || k.category === category;
+    const matchesText =
       k.title.toLowerCase().includes(kbQuery.toLowerCase()) ||
-      k.body.toLowerCase().includes(kbQuery.toLowerCase()) ||
-      k.category.toLowerCase().includes(kbQuery.toLowerCase())
-  );
+      k.body.toLowerCase().includes(kbQuery.toLowerCase());
+    return matchesCat && matchesText;
+  });
 
   return (
-    <div className="p-4 md:p-6 max-w-5xl mx-auto space-y-6 pb-24">
-      <div>
-        <h1 className="text-2xl md:text-3xl font-extrabold text-gray-900">Bio-Khaat, Fertilizer & Knowledge Base</h1>
-        <p className="text-sm text-gray-500">Organic formulations, crop-specific fertilizer guidance, and offline farming guides</p>
-      </div>
+    <Container fluid="xl" className="py-4 px-3 px-md-4">
+      <SectionHeader
+        title="Farming Knowledge Base & Bio-Khaat"
+        subtitle="Crop-specific fertilizer schedules, organic formulations, and offline farming guides"
+      />
 
-      {/* Fertilizer Recommendation */}
-      <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-bold text-gray-900 flex items-center gap-2">
-            <FlaskConical size={18} className="text-krishi-green" /> Crop-Specific Fertilizer Recommendation
-          </h2>
-          <select
-            value={selectedCrop}
-            onChange={(e) => setSelectedCrop(e.target.value)}
-            className="border border-gray-200 rounded-xl px-3 py-1.5 text-xs font-bold bg-krishi-cream"
-          >
-            <option value="Cotton">Cotton</option>
-            <option value="Maize">Maize</option>
-            <option value="Rice">Rice (Paddy)</option>
-          </select>
-        </div>
-        <div className="bg-krishi-green-light/40 border border-krishi-green-light rounded-2xl p-4 text-sm text-gray-800">
-          <strong className="text-krishi-green-dark">{selectedCrop} Schedule:</strong> {FERTILIZER_SCHEDULE[selectedCrop]}
-        </div>
-      </div>
-
-      {/* Bio-Khaat Top Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-krishi-green-light/30 border border-krishi-green p-5 rounded-3xl space-y-2">
-          <h3 className="text-lg font-bold text-krishi-green-dark">Vermicompost • 500 kg/acre</h3>
-          <p className="text-xs text-gray-700 flex items-center gap-1.5"><CheckCircle size={14} className="text-krishi-green" /> Improves soil aeration, water retention, and slow nutrient release.</p>
-        </div>
-        <div className="bg-white border border-gray-200 p-5 rounded-3xl space-y-2">
-          <h3 className="text-lg font-bold text-gray-900">Jeevamrut • 200 Litres/acre</h3>
-          <p className="text-xs text-gray-700 flex items-center gap-1.5"><CheckCircle size={14} className="text-krishi-green" /> Rapidly boosts beneficial soil microbes and fixes yellowing leaves.</p>
-        </div>
-      </div>
-
-      {/* Searchable Offline Farming Knowledge Base */}
-      <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 className="font-bold text-gray-900 flex items-center gap-2">
-            <BookOpen size={18} className="text-krishi-green" /> Offline Farming Knowledge Base
-          </h2>
-          <div className="relative">
-            <Search size={15} className="absolute left-3 top-2.5 text-gray-400" />
-            <input
-              value={kbQuery}
-              onChange={(e) => setKbQuery(e.target.value)}
-              placeholder="Search Jeevamrut, irrigation, pH..."
-              className="pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs w-full sm:w-64 focus:outline-none focus:border-krishi-green"
-            />
+      <Card className="fm-card border-0 mb-4">
+        <Card.Body className="p-4">
+          <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 className="h6 fw-bold mb-0 d-flex align-items-center gap-2">
+              <FlaskConical size={18} style={{ color: 'var(--fm-primary)' }} /> Crop-Specific Fertilizer Guidance
+            </h2>
+            <Form.Select value={selectedCrop} onChange={(e) => setSelectedCrop(e.target.value)} style={{ width: 170 }}>
+              <option value="Cotton">Cotton</option>
+              <option value="Maize">Maize</option>
+              <option value="Rice">Rice (Paddy)</option>
+            </Form.Select>
           </div>
-        </div>
+          <div className="p-3 rounded-3 small" style={{ backgroundColor: '#EAF2DB' }}>
+            <strong>{selectedCrop} Schedule:</strong> {FERTILIZER_SCHEDULE[selectedCrop]}
+          </div>
+        </Card.Body>
+      </Card>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {filteredKB.map((item) => (
-            <div key={item.id} className="p-4 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-krishi-green-light text-krishi-green-dark px-2 py-0.5 rounded-full">
-                {item.category}
-              </span>
-              <h3 className="font-bold text-sm text-gray-900 pt-1">{item.title}</h3>
-              <p className="text-xs text-gray-600 leading-relaxed">{item.body}</p>
+      <Row className="g-4 mb-4">
+        <Col md={6}>
+          <Card className="fm-surface-cream border-0 rounded-4 h-100">
+            <Card.Body className="p-4">
+              <h3 className="h6 fw-bold mb-2">Vermicompost • 500 kg/acre</h3>
+              <p className="small mb-0 d-flex align-items-center gap-2">
+                <CheckCircle size={15} style={{ color: 'var(--fm-secondary)' }} /> Improves soil aeration, water retention, and slow nutrient release.
+              </p>
+            </Card.Body>
+          </Card>
+        </Col>
+        <Col md={6}>
+          <Card className="fm-card border-0 h-100">
+            <Card.Body className="p-4">
+              <h3 className="h6 fw-bold mb-2">Jeevamrut • 200 Litres/acre</h3>
+              <p className="small mb-0 d-flex align-items-center gap-2">
+                <CheckCircle size={15} style={{ color: 'var(--fm-secondary)' }} /> Boosts beneficial soil microbes and helps correct yellowing leaves.
+              </p>
+            </Card.Body>
+          </Card>
+        </Col>
+      </Row>
+
+      <Card className="fm-card border-0">
+        <Card.Body className="p-4">
+          <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <h2 className="h6 fw-bold mb-0 d-flex align-items-center gap-2">
+              <BookOpen size={18} style={{ color: 'var(--fm-primary)' }} /> Offline Articles
+            </h2>
+            <div className="d-flex flex-wrap gap-2">
+              <Form.Select value={category} onChange={(e) => setCategory(e.target.value)} style={{ width: 160 }} size="sm">
+                {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+              </Form.Select>
+              <div className="position-relative">
+                <Search size={14} className="position-absolute top-50 translate-middle-y ms-2 text-muted" />
+                <Form.Control size="sm" value={kbQuery} onChange={(e) => setKbQuery(e.target.value)} placeholder="Search articles..." className="ps-4" />
+              </div>
             </div>
-          ))}
-        </div>
-      </div>
-    </div>
+          </div>
+
+          <Row className="g-3">
+            {filteredKB.map((item) => (
+              <Col md={6} key={item.id}>
+                <Card className="h-100 border" style={{ backgroundColor: 'var(--fm-bg)' }}>
+                  <Card.Body className="p-3">
+                    <Badge pill className="fm-badge-fresh mb-2">{item.category}</Badge>
+                    <h3 className="h6 fw-bold mb-1">{item.title}</h3>
+                    <p className="small mb-0" style={{ color: 'var(--fm-text-muted)' }}>{item.body}</p>
+                  </Card.Body>
+                </Card>
+              </Col>
+            ))}
+          </Row>
+        </Card.Body>
+      </Card>
+    </Container>
   );
 };
 

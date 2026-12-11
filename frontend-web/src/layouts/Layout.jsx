@@ -1,25 +1,29 @@
 import React from 'react';
-import Navbar from './Navbar';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import AppNavbar from './Navbar';
 import BottomNav from './BottomNav';
 import ChatbotFAB from './ChatbotFAB';
 import SOSButton from './SOSButton';
-import { Outlet, useLocation } from 'react-router-dom';
+import { useFarmMind } from '../context/FarmMindContext';
 
 const Layout = () => {
   const location = useLocation();
+  const { isOnline } = useFarmMind();
   const isPublicPage = ['/', '/login', '/register', '/onboarding'].includes(location.pathname);
 
+  // When device is offline, restrict app strictly to the offline Crop Leaf Scanner
+  if (!isOnline && location.pathname !== '/disease-detection') {
+    return <Navigate to="/disease-detection" replace />;
+  }
+
   return (
-    <div className="min-h-screen bg-krishi-cream flex flex-col font-sans text-gray-800">
-      <Navbar />
-      
-      <main className={`flex-1 flex flex-col ${isPublicPage ? '' : 'md:pb-0 pb-20'}`}>
+    <div className="min-vh-100 d-flex flex-column" style={{ backgroundColor: 'var(--fm-bg)', color: 'var(--fm-text)' }}>
+      <AppNavbar />
+      <main className={`flex-grow-1 ${isPublicPage ? '' : 'fm-page-wrap'}`}>
         <Outlet />
       </main>
-
       <BottomNav />
-      
-      {!isPublicPage && (
+      {!isPublicPage && isOnline && (
         <>
           <ChatbotFAB />
           <SOSButton />

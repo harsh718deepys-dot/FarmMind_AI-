@@ -1,152 +1,314 @@
-import React, { useState } from 'react';
-import { Bot, X, Send, Mic, Volume2, Leaf } from 'lucide-react';
-import { DISEASE_LIBRARY, KNOWLEDGE_BASE } from '../data/farmData';
+import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Card, Button, Form, Badge } from 'react-bootstrap';
+import { Bot, X, Minus, Send, Mic, Volume2, Leaf, History, Plus, Trash2, MessageSquare } from 'lucide-react';
 import { useFarmMind } from '../context/FarmMindContext';
 
+const WELCOME_MESSAGES = {
+  en: 'Namaste! I am your FarmMind helper. Tell me about leaf spots, pests, sprays, or harvest time in simple words.',
+  hi: 'नमस्ते! मैं आपका FarmMind साथी हूँ। पत्तियों के दाग, कीड़े, छिड़काव या कटाई के बारे में आसान भाषा में पूछें।',
+  mr: 'नमस्कार! मी तुमचा FarmMind मदतनीस आहे. पानांवरील डाग, कीड, फवारणी किंवा काढणीबद्दल सोप्या शब्दांत विचारा.',
+};
+
 const ChatbotFAB = () => {
-  const { speak, startVoiceInput, t } = useFarmMind();
+  const navigate = useNavigate();
+  const chatBodyRef = useRef(null);
+  const {
+    speak,
+    startVoiceInput,
+    activeCrop,
+    language,
+    t,
+    assistantThreads,
+    activeAssistantThread,
+    createAssistantThread,
+    selectAssistantThread,
+    deleteAssistantThread,
+    sendAssistantMessage,
+  } = useFarmMind();
+
   const [isOpen, setIsOpen] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
   const [listening, setListening] = useState(false);
-  const [messages, setMessages] = useState([
-    { text: 'Namaste! Ask me offline about Cotton, Maize, or Rice diseases, Bio-Khaat, irrigation, or fertilizer.', sender: 'ai', tag: 'Offline KB' }
-  ]);
+  const [sending, setSending] = useState(false);
+  const [voiceErr, setVoiceErr] = useState('');
   const [input, setInput] = useState('');
 
-  const quickPrompts = ['Rice Blast treatment', 'Jeevamrut recipe', 'Irrigation rain rule', 'Cotton Aphids'];
+  const threadMessages = activeAssistantThread?.messages || [];
+  const displayMessages = threadMessages.length > 0
+    ? threadMessages
+    : [{ id: 'welcome', text: WELCOME_MESSAGES[language] || WELCOME_MESSAGES.en, sender: 'ai', tag: 'FarmMind AI' }];
 
-  const findOfflineAnswer = (query) => {
-    const q = query.toLowerCase();
-    const diseaseHit = DISEASE_LIBRARY.find((d) =>
-      q.includes(d.name.toLowerCase()) ||
-      (q.includes(d.crop.toLowerCase()) && (q.includes('blight') || q.includes('rust') || q.includes('aphid') || q.includes('blast') || q.includes('pest')))
-    );
-    if (diseaseHit) {
-      return {
-        text: `${diseaseHit.crop} • ${diseaseHit.name}\n• Chemical: ${diseaseHit.chemical}\n• Organic: ${diseaseHit.organic}\n• Precaution: ${diseaseHit.precautions}`,
-        tag: `${diseaseHit.crop} ${diseaseHit.type}`,
-      };
+  useEffect(() => {
+    if (isOpen && !showHistory && chatBodyRef.current) {
+      chatBodyRef.current.scrollTop = chatBodyRef.current.scrollHeight;
     }
-    const kbHit = KNOWLEDGE_BASE.find((k) =>
-      q.split(/\s+/).some((w) => w.length > 3 && (k.title.toLowerCase().includes(w) || k.body.toLowerCase().includes(w) || k.category.toLowerCase().includes(w)))
-    );
-    if (kbHit) {
-      return { text: `${kbHit.title}\n${kbHit.body}`, tag: kbHit.category };
-    }
-    return {
-      text: 'Try asking about Rice Blast, Cotton Aphids, Maize Common Rust, Jeevamrut, Neemastra, or Irrigation & Rain rules.',
-      tag: 'Tip',
-    };
+  }, [isOpen, showHistory, threadMessages.length, sending]);
+
+  const handleNewChat = () => {
+    createAssistantThread(activeCrop?.name || 'Cotton');
+    setShowHistory(false);
+    setVoiceErr('');
   };
 
-  const handleSend = (text) => {
-    if (!text.trim()) return;
-    setMessages((prev) => [...prev, { text, sender: 'user' }]);
+  const handleSend = async (text, { fromVoice = false } = {}) => {
+    const clean = String(text || '').trim();
+    if (!clean || sending) return;
+    setVoiceErr('');
+    setShowHistory(false);
     setInput('');
-    const res = findOfflineAnswer(text);
-    setTimeout(() => {
-      setMessages((prev) => [...prev, { text: res.text, sender: 'ai', tag: res.tag }]);
-    }, 150);
+    setSending(true);
+    try {
+      const res = await sendAssistantMessage({
+        text: clean,
+        crop: activeCrop?.name || 'Cotton',
+        threadId: activeAssistantThread?.id || null,
+      });
+      if (fromVoice && res?.text) {
+        speak(res.text);
+      }
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleVoice = () => {
+    setVoiceErr('');
     setListening(true);
     startVoiceInput(
       (transcript) => {
         setListening(false);
-        handleSend(transcript);
+        handleSend(transcript, { fromVoice: true });
       },
-      () => setListening(false)
+      (errMsg) => {
+        setListening(false);
+        if (errMsg && errMsg !== 'cancelled') {
+          setVoiceErr(errMsg);
+        }
+      }
     );
   };
 
   return (
-    <div className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-50">
+    <div className="position-fixed" style={{ bottom: '5.35rem', right: '0.85rem', zIndex: 1040 }}>
       {isOpen ? (
-        <div className="bg-white rounded-2xl shadow-2xl w-80 md:w-96 flex flex-col overflow-hidden border border-krishi-green-light">
-          <div className="bg-krishi-green text-white p-4 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Bot size={22} />
-              <div>
-                <h3 className="font-bold text-sm">{t('appTitle')} Assistant</h3>
-                <p className="text-[11px] text-krishi-green-light">{t('offlineReady')} • Voice + KB</p>
+        <Card className="shadow-lg border-0 overflow-hidden" style={{ width: 356, maxWidth: '92vw', borderRadius: '1rem' }}>
+          <Card.Header className="text-white d-flex justify-content-between align-items-center gap-2 py-2 px-3" style={{ backgroundColor: 'var(--fm-primary)' }}>
+            <div className="d-flex align-items-center gap-2 flex-grow-1 min-w-0 overflow-hidden">
+              <Bot size={20} className="flex-shrink-0" />
+              <div className="min-w-0 flex-grow-1">
+                <div className="fw-bold small text-truncate">
+                  {showHistory
+                    ? `Saved Chats (${assistantThreads.length})`
+                    : (activeAssistantThread?.title && activeAssistantThread.title !== 'New Chat'
+                        ? activeAssistantThread.title
+                        : `${t('appTitle')} Assistant`)}
+                </div>
+                <div style={{ fontSize: 10 }} className="opacity-75 text-truncate">
+                  {activeCrop?.name || 'Cotton'} • Auto-Saved History
+                </div>
               </div>
             </div>
-            <button onClick={() => setIsOpen(false)} className="hover:bg-krishi-green-dark p-1 rounded-full">
-              <X size={18} />
-            </button>
+            <div className="d-flex align-items-center gap-1 flex-shrink-0">
+              <Button
+                size="sm"
+                variant="outline-light"
+                className="rounded-circle p-0 d-inline-flex align-items-center justify-content-center"
+                style={{ width: 28, height: 28, minHeight: 28 }}
+                onClick={() => setIsOpen(false)}
+                aria-label="Minimize assistant"
+                title="Minimize assistant"
+              >
+                <Minus size={15} />
+              </Button>
+              <Button
+                size="sm"
+                variant="light"
+                className="rounded-circle p-0 d-inline-flex align-items-center justify-content-center border-0"
+                style={{ width: 28, height: 28, minHeight: 28, color: 'var(--fm-primary)' }}
+                onClick={() => setIsOpen(false)}
+                aria-label="Close assistant"
+                title="Minimize / Close"
+              >
+                <X size={15} />
+              </Button>
+            </div>
+          </Card.Header>
+
+          <div className="bg-white border-bottom px-2 py-1 d-flex justify-content-between align-items-center gap-2">
+            <div className="d-flex align-items-center gap-1">
+              <Button
+                size="sm"
+                variant={showHistory ? 'success' : 'light'}
+                className="border py-1 px-2 d-inline-flex align-items-center gap-1 fw-semibold"
+                style={{ fontSize: 11, minHeight: 26 }}
+                onClick={() => setShowHistory((v) => !v)}
+                aria-label="Toggle saved chat history"
+                title="View all saved chats"
+              >
+                <History size={12} />
+                <span>Chats ({assistantThreads.length})</span>
+              </Button>
+              <Button
+                size="sm"
+                variant="light"
+                className="border py-1 px-2 d-inline-flex align-items-center gap-1 fw-semibold"
+                style={{ fontSize: 11, minHeight: 26 }}
+                onClick={handleNewChat}
+                aria-label="Start new chat"
+                title="Start a new chat"
+              >
+                <Plus size={12} /> New
+              </Button>
+            </div>
+            <Button
+              variant="link"
+              size="sm"
+              className="p-0 fw-bold text-decoration-none text-nowrap"
+              style={{ fontSize: 11, color: 'var(--fm-primary)' }}
+              onClick={() => {
+                setIsOpen(false);
+                navigate('/ai-doctor');
+              }}
+            >
+              AI Doctor →
+            </Button>
           </div>
 
-          <div className="h-72 p-3 overflow-y-auto bg-gray-50 flex flex-col gap-2.5">
-            {messages.map((msg, idx) => (
-              <div
-                key={idx}
-                className={`max-w-[88%] p-3 rounded-2xl text-xs sm:text-sm whitespace-pre-line ${msg.sender === 'ai'
-                  ? 'bg-white border border-gray-100 text-gray-700 self-start rounded-tl-none'
-                  : 'bg-krishi-green text-white self-end rounded-tr-none'
-                  }`}
+          {showHistory ? (
+            <Card.Body className="p-2 overflow-auto d-flex flex-column gap-2" style={{ height: 286, backgroundColor: '#F8F7F1' }}>
+              <Button
+                size="sm"
+                className="btn-fm-lime w-100 d-flex align-items-center justify-content-center gap-1 fw-bold"
+                style={{ minHeight: 34 }}
+                onClick={handleNewChat}
               >
-                {msg.text}
-                {msg.sender === 'ai' && (
-                  <div className="mt-2 pt-1.5 border-t border-gray-100 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 text-[10px] bg-krishi-cream text-krishi-green-dark px-2 py-0.5 rounded-full">
-                      <Leaf size={10} /> {msg.tag}
-                    </span>
-                    <button
-                      onClick={() => speak(msg.text)}
-                      className="inline-flex items-center gap-1 text-[10px] text-krishi-green-dark font-semibold hover:underline"
+                <Plus size={14} /> Start New FarmMind AI Chat
+              </Button>
+              {assistantThreads.length === 0 ? (
+                <div className="text-center small p-4" style={{ color: 'var(--fm-text-muted)' }}>
+                  No saved chats yet. Ask a question to save your first conversation automatically.
+                </div>
+              ) : (
+                assistantThreads.map((th) => {
+                  const isActive = activeAssistantThread?.id === th.id;
+                  const lastMsg = th.messages?.[th.messages.length - 1];
+                  return (
+                    <div
+                      key={th.id}
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => {
+                        selectAssistantThread(th.id);
+                        setShowHistory(false);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          selectAssistantThread(th.id);
+                          setShowHistory(false);
+                        }
+                      }}
+                      className={`p-2 rounded-3 border bg-white d-flex justify-content-between align-items-start gap-2 ${
+                        isActive ? 'border-success border-2' : ''
+                      }`}
+                      style={{ cursor: 'pointer' }}
                     >
-                      <Volume2 size={12} /> {t('readAloud')}
-                    </button>
-                  </div>
-                )}
+                      <div className="min-w-0 flex-grow-1">
+                        <div className="d-flex align-items-center gap-1 mb-1">
+                          <MessageSquare size={12} style={{ color: 'var(--fm-primary)' }} />
+                          <span className="small fw-bold text-truncate">{th.title || 'New Chat'}</span>
+                        </div>
+                        <div className="text-truncate" style={{ fontSize: 11, color: 'var(--fm-text-muted)' }}>
+                          {lastMsg?.text || 'Empty conversation'}
+                        </div>
+                        <div className="d-flex align-items-center gap-2 mt-1" style={{ fontSize: 10, color: 'var(--fm-text-muted)' }}>
+                          <Badge pill className="fm-badge-fresh" style={{ fontSize: 9 }}>{th.cropName || 'Cotton'}</Badge>
+                          <span>{th.messages?.length || 0} msgs</span>
+                          <span>{String(th.updatedAt || '').slice(0, 10)}</span>
+                        </div>
+                      </div>
+                      <Button
+                        size="sm"
+                        variant="link"
+                        className="text-danger p-1 flex-shrink-0"
+                        aria-label="Delete saved chat"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          deleteAssistantThread(th.id);
+                        }}
+                      >
+                        <Trash2 size={14} />
+                      </Button>
+                    </div>
+                  );
+                })
+              )}
+            </Card.Body>
+          ) : (
+            <Card.Body ref={chatBodyRef} className="p-3 overflow-auto d-flex flex-column gap-2" style={{ height: 286, backgroundColor: '#F8F7F1' }}>
+              {displayMessages.map((msg, idx) => (
+                <div
+                  key={msg.id || idx}
+                  className={`p-2.5 rounded-3 small ${msg.sender === 'ai' ? 'bg-white border align-self-start' : 'text-white align-self-end'}`}
+                  style={{
+                    maxWidth: '88%',
+                    whiteSpace: 'pre-line',
+                    backgroundColor: msg.sender === 'user' ? 'var(--fm-primary)' : undefined,
+                  }}
+                >
+                  {msg.text}
+                  {msg.sender === 'ai' && (
+                    <div className="mt-2 pt-1 border-top d-flex justify-content-between align-items-center gap-2">
+                      <Badge pill className="fm-badge-fresh" style={{ fontSize: 10 }}>
+                        <Leaf size={10} className="me-1" />{msg.tag || 'FarmMind AI'}
+                      </Badge>
+                      <Button variant="link" size="sm" className="p-0 text-decoration-none fw-semibold" style={{ fontSize: 11, color: 'var(--fm-primary)' }} onClick={() => speak(msg.text)}>
+                        <Volume2 size={12} className="me-1" />{t('readAloud')}
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              ))}
+              {sending && (
+                <div className="p-2 rounded-3 small bg-white border align-self-start text-muted">
+                  Thinking...
+                </div>
+              )}
+            </Card.Body>
+          )}
+
+          <Card.Footer className="bg-white p-2 d-flex flex-column gap-1">
+            {voiceErr && (
+              <div className="text-danger px-2" style={{ fontSize: 11 }}>
+                {voiceErr}
               </div>
-            ))}
-          </div>
-
-          <div className="px-3 py-2 bg-white flex overflow-x-auto gap-1.5 no-scrollbar border-t border-gray-50">
-            {quickPrompts.map((prompt, idx) => (
-              <button
-                key={idx}
-                onClick={() => handleSend(prompt)}
-                className="whitespace-nowrap text-[11px] bg-krishi-cream border border-krishi-green-light text-krishi-green-dark px-2.5 py-1 rounded-full hover:bg-krishi-green-light"
-              >
-                {prompt}
-              </button>
-            ))}
-          </div>
-
-          <div className="p-2.5 bg-white border-t border-gray-100 flex items-center gap-1.5">
-            <button
-              onClick={handleVoice}
-              title={t('voiceAsk')}
-              className={`p-2 rounded-full border transition-colors ${listening ? 'bg-red-500 text-white border-red-500 animate-pulse' : 'bg-krishi-cream text-krishi-green-dark border-krishi-green-light hover:bg-krishi-green-light'
-                }`}
-            >
-              <Mic size={16} />
-            </button>
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleSend(input)}
-              placeholder={listening ? 'Listening...' : 'Ask offline...'}
-              className="flex-1 bg-gray-50 border border-gray-200 rounded-full px-3.5 py-1.5 text-sm focus:outline-none focus:border-krishi-green"
-            />
-            <button
-              onClick={() => handleSend(input)}
-              className="bg-krishi-green text-white p-2 rounded-full hover:bg-krishi-green-dark flex-shrink-0"
-            >
-              <Send size={16} />
-            </button>
-          </div>
-        </div>
+            )}
+            <div className="d-flex gap-2 w-100">
+              <Button size="sm" variant={listening ? 'danger' : 'outline-secondary'} className="rounded-circle" onClick={handleVoice} aria-label="Voice input">
+                <Mic size={15} />
+              </Button>
+              <Form.Control
+                size="sm"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleSend(input)}
+                placeholder="Ask or tap mic to speak..."
+              />
+              <Button size="sm" className="btn-fm-primary" disabled={sending || !input.trim()} onClick={() => handleSend(input)} aria-label="Send">
+                <Send size={15} />
+              </Button>
+            </div>
+          </Card.Footer>
+        </Card>
       ) : (
-        <button
+        <Button
           onClick={() => setIsOpen(true)}
-          className="bg-krishi-green text-white p-4 rounded-full shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center"
+          aria-label="Open FarmMind Assistant"
+          className="rounded-circle shadow d-flex align-items-center justify-content-center border border-white border-2"
+          style={{ width: 48, height: 48, backgroundColor: 'var(--fm-primary)', color: '#FFFFFF' }}
         >
-          <Bot size={26} />
-        </button>
+          <Bot size={21} />
+        </Button>
       )}
     </div>
   );

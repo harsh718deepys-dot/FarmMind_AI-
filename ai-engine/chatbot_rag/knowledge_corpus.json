@@ -1,0 +1,330 @@
+[
+  {
+    "id": "cotton-sowing-season",
+    "category": "Sowing Season",
+    "crop": "Cotton",
+    "title": "Right Time for Cotton Sowing",
+    "keywords": "cotton sow sowing planting time right correct month season kharif june july perni",
+    "body": "Cotton is a monsoon Kharif crop. The right time for sowing cotton in India is June to early July after good monsoon rain wets the soil. Sowing in winter months like December is not recommended because the soil is cold and dry, so seeds will not sprout well."
+  },
+  {
+    "id": "maize-sowing-season",
+    "category": "Sowing Season",
+    "crop": "Maize",
+    "title": "Right Time for Maize Sowing",
+    "keywords": "maize corn sow sowing planting time right correct month season kharif rabi summer perni",
+    "body": "Maize can be grown in three seasons: Kharif in June to July with the rains, Rabi in October to November, and Summer in January to February where irrigation is available."
+  },
+  {
+    "id": "rice-sowing-season",
+    "category": "Sowing Season",
+    "crop": "Rice",
+    "title": "Right Time for Rice / Paddy Sowing",
+    "keywords": "rice paddy sow sowing planting transplanting time right correct month season kharif perni lagwad",
+    "body": "Paddy nursery sowing starts in late May to June, and seedlings are transplanted in June to July once steady monsoon rains arrive. Winter December is generally too cold for new Kharif paddy sowing except in warm coastal or southern belt summer crops."
+  },
+  {
+    "id": "cotton-harvest-guide",
+    "category": "Crop Harvest & Yield",
+    "crop": "Cotton",
+    "title": "When Cotton is Ready to Pick",
+    "keywords": "cotton harvest harvesting kapni kapus when ready pick open boll days duration yield kapasa",
+    "body": "Cotton usually takes 5 to 5 and a half months to mature. Start your first picking when half the bolls have burst open and look dry, white, and fluffy. Pick on dry mornings after the dew dries, avoid mixing dry leaves, and do 2 or 3 pickings every 15 to 20 days for the best mandi price."
+  },
+  {
+    "id": "maize-harvest-guide",
+    "category": "Crop Harvest & Yield",
+    "crop": "Maize",
+    "title": "When Maize is Ready to Harvest",
+    "keywords": "maize corn harvest harvesting when ready cob husk black layer moisture days",
+    "body": "Maize takes about 3 to 4 months after sowing. It is ready when the outer cob covers turn dry yellow-brown and the base of each grain shows a small dark spot. Dry the cobs or grains well in the sun before storing or selling."
+  },
+  {
+    "id": "rice-harvest-guide",
+    "category": "Crop Harvest & Yield",
+    "crop": "Rice",
+    "title": "When Paddy is Ready to Cut",
+    "keywords": "rice paddy harvest harvesting when ready golden panicle grain moisture drain days",
+    "body": "Paddy is ready to harvest in about 4 months, roughly one month after flowering. Drain standing water from the field 10 to 12 days before cutting. Harvest once most of the grain heads turn golden yellow and the grains feel firm."
+  },
+  {
+    "id": "biokhaat-jeevamrut",
+    "category": "Bio-Khaat",
+    "crop": "All",
+    "title": "How to Make Jeevamrut at Home",
+    "keywords": "jeevamrut bio khaat organic manure soil microbes cow dung urine jaggery besan",
+    "body": "In a 200-liter shaded drum of water, mix 10 kg fresh cow dung, 10 liters cow urine, 2 kg jaggery, 2 kg gram flour, and a handful of farm soil. Stir twice a day for 2 to 3 days. Give 200 liters per acre with your field water every 15 days to keep the soil healthy and alive."
+  },
+  {
+    "id": "biokhaat-neemastra",
+    "category": "Bio-Khaat",
+    "crop": "Cotton,Rice,Maize",
+    "title": "Neemastra Spray for Small Leaf Pests",
+    "keywords": "neemastra aphids thrips whitefly jassids hispa sucking pest organic spray neem",
+    "body": "Crush 5 kg fresh neem leaves into a paste and mix with 100 liters water, 5 liters cow urine, and 1 kg cow dung. Keep in shade for 2 days, stir twice daily, strain through a cloth, and spray in the cool morning or evening to control aphids, whiteflies, and thrips naturally."
+  },
+  {
+    "id": "biokhaat-agniastra",
+    "category": "Bio-Khaat",
+    "crop": "Cotton,Maize,Rice",
+    "title": "Agniastra for Caterpillars and Worms",
+    "keywords": "agniastra armyworm fall armyworm stem borer dead heart bollworm caterpillar larvae",
+    "body": "Boil 5 kg crushed neem leaves, half a kilo of tobacco, green chilli paste, and garlic paste in 20 liters cow urine four times. Let it cool for 2 days, strain it, and mix 30 ml in each liter of water to spray against bollworms, armyworms, and stem borers."
+  },
+  {
+    "id": "biokhaat-dashparni",
+    "category": "Bio-Khaat",
+    "crop": "All",
+    "title": "Dashparni Ark for Strong Pest Control",
+    "keywords": "dashparni ark broad spectrum organic pest protection ten leaves",
+    "body": "Mix 200 liters water with 20 liters cow urine, 2 kg cow dung, half a kilo turmeric and ginger, 1 kg chilli, tobacco, garlic, and 2 kg each of 10 bitter leaves like neem and karanj. Soak for 30 days, strain, and spray 25 ml per liter of water."
+  },
+  {
+    "id": "biokhaat-bijamrut",
+    "category": "Bio-Khaat",
+    "crop": "All",
+    "title": "Bijamrut Seed Coating Before Sowing",
+    "keywords": "bijamrut seed treatment germination damping off seedling rot sowing",
+    "body": "Soak 5 kg cow dung wrapped in a cloth in 20 liters water overnight, squeeze it well, then mix in 5 liters cow urine, 50 grams lime, and a handful of soil. Coat your seeds lightly and dry in shade before sowing for strong sprouting."
+  },
+  {
+    "id": "irrigation-rain-spray",
+    "category": "Weather & Spraying",
+    "crop": "All",
+    "title": "Best Time to Spray Safely",
+    "keywords": "irrigation rain wind spray window moisture fungicide humidity schedule when to spray",
+    "body": "Do not spray medicines if rain is likely soon or if strong winds are blowing, because the spray will wash away. The best time to spray is early morning between 6 and 9, or late afternoon after 4:30 when the sun is gentle."
+  },
+  {
+    "id": "soil-ph-npk",
+    "category": "Soil Care",
+    "crop": "All",
+    "title": "Keeping Farm Soil Healthy",
+    "keywords": "soil ph alkaline acidic black cotton soil urea potash mop dap zinc gypsum lime fertilizer",
+    "body": "Crops grow best when soil is neither too sour nor too salty. Add well-rotted compost or gypsum if your soil feels hard or salty. If leaves already have fungal spots or blight, stop putting urea for now so the disease does not spread faster."
+  },
+  {
+    "id": "cotton-calendar",
+    "category": "Crop Care",
+    "crop": "Cotton",
+    "title": "Simple Cotton Care Guide",
+    "keywords": "cotton sowing spacing squaring boll formation defoliation shedding nitrogen fertilizer npk schedule",
+    "body": "Keep wide spacing between cotton plants in black soil so air passes easily. In the first month check young leaves and use yellow sticky traps for whiteflies. During flowering and boll growth, make sure the soil does not dry out completely, and pick cotton when bolls open dry."
+  },
+  {
+    "id": "maize-calendar",
+    "category": "Crop Care",
+    "crop": "Maize",
+    "title": "Simple Maize Care Guide",
+    "keywords": "maize corn knee high tasseling silking zinc fall armyworm cob filling fertilizer",
+    "body": "Drain extra rainwater out of maize fields because maize roots rot in standing water. When plants reach knee height, clear weeds and check inside the top whorl for armyworm holes. Give timely moisture during flowering and cob filling, and harvest when husks dry."
+  },
+  {
+    "id": "rice-calendar",
+    "category": "Crop Care",
+    "crop": "Rice",
+    "title": "Simple Paddy Care Guide",
+    "keywords": "rice paddy nursery transplanting tillering panicle awd alternate wetting drying water level fertilizer",
+    "body": "Keep only shallow water of 2 to 3 centimeters in paddy fields instead of deep flooding. Let the field dry slightly mid-season for a few days to strengthen roots and prevent pests. Drain all water about 10 days before harvesting."
+  },
+  {
+    "id": "rotation-soil-health",
+    "category": "Crop Rotation",
+    "crop": "All",
+    "title": "Changing Crops Every Season",
+    "keywords": "crop rotation chickpea soybean moong tur urad nitrogen fixation",
+    "body": "Growing pulses like soybean, moong, gram, or tur after cotton, maize, or rice adds natural nutrients back to your soil and breaks the cycle of old crop diseases."
+  },
+  {
+    "id": "mandi-grading-storage",
+    "category": "Mandi & Selling",
+    "crop": "All",
+    "title": "Getting a Better Mandi Price",
+    "keywords": "mandi price apmc enam moisture grading cotton maize rice storage quintal rate market",
+    "body": "Check today's rates in the Market tab before loading your crop. Make sure paddy and maize grains are sun-dried properly and cotton is clean and dry so traders do not cut your rate."
+  },
+  {
+    "id": "helpline-insurance-kvk",
+    "category": "Farmer Support",
+    "crop": "All",
+    "title": "Emergency Helpline and Crop Insurance",
+    "keywords": "helpline kvk pmfby insurance emergency loss expert toll free 1800",
+    "body": "For sudden weather damage or heavy pest outbreaks, inform your crop insurance helpline within 3 days or call the free Kisan Call Center at 1800 180 1551. Keep clear photos of the damaged field ready."
+  },
+  {
+    "id": "disease-cotton___aphids",
+    "category": "Cotton Pest",
+    "crop": "Cotton",
+    "title": "Managing Cotton Aphids in Cotton",
+    "keywords": "Cotton Cotton Aphids Aphids Tiny sap-sucking insects on tender shoots Pest",
+    "body": "You may notice soft top leaves curl up, feel sticky like honey, and start turning black. For quick control: Mix 5 ml Imidacloprid OR 4 grams Thiamethoxam in one 15-liter water pump and spray on leaves. Organic option: Mix 4 tablespoons (60 ml) Neem Oil in a 15-liter pump and spray, or use homemade Neemastra spray. Keep red ladybird beetles safe because they eat aphids. Spray early in the morning or evening. Do not spray when strong winds are blowing."
+  },
+  {
+    "id": "disease-cotton___army_worm",
+    "category": "Cotton Pest",
+    "crop": "Cotton",
+    "title": "Managing Cotton Armyworm in Cotton",
+    "keywords": "Cotton Cotton Armyworm Army worm Leaf-eating caterpillars Pest",
+    "body": "You may notice leaves have big ragged holes or look scraped like thin paper windows. For quick control: Mix 6 grams Emamectin Benzoate OR 5 ml Chlorantraniliprole in one 15-liter spray pump. Organic option: Mix half a liter of homemade Agniastra in a 15-liter pump (or 30 grams organic Bt powder per pump). Hang 5 insect traps per acre. Check under leaves for white egg clusters and spray in the evening when worms come out to eat."
+  },
+  {
+    "id": "disease-cotton___bacterial_blight",
+    "category": "Cotton Disease",
+    "crop": "Cotton",
+    "title": "Managing Bacterial Blight in Cotton",
+    "keywords": "Cotton Bacterial Blight Bacterial Blight Bacterial leaf infection Disease",
+    "body": "You may notice small water-soaked dark brown or black spots between the leaf veins. For quick control: Mix 40 grams Copper Oxychloride plus 1.5 grams Streptocycline in a 15-liter spray pump. Organic option: Mix 150 grams Pseudomonas bio-powder in a 15-liter pump and spray leaves. Use clean treated seeds next season. Do not walk through or water the field from above while leaves are wet, as water spreads the disease."
+  },
+  {
+    "id": "disease-cotton___curl_virus",
+    "category": "Cotton Disease",
+    "crop": "Cotton",
+    "title": "Managing Cotton Leaf Curl Virus in Cotton",
+    "keywords": "Cotton Cotton Leaf Curl Virus Curl Virus Virus spread by tiny whiteflies Disease",
+    "body": "You may notice leaves curl strongly like little cups, veins thicken darkly, and plants stay short. Medicine cannot cure the virus directly, so stop the whiteflies spreading it: mix 15 grams Diafenthiuron OR 30 ml Pyriproxyfen in a 15-liter pump. Organic option: Pull out and bury badly curled plants early. Hang 12 yellow sticky traps per acre and spray Neem Oil (60 ml per 15-liter pump). Clear weeds around field borders that shelter whiteflies, and avoid keeping old cotton stalks for a second crop."
+  },
+  {
+    "id": "disease-cotton___fusarium_wilt",
+    "category": "Cotton Disease",
+    "crop": "Cotton",
+    "title": "Managing Fusarium Wilt in Cotton",
+    "keywords": "Cotton Fusarium Wilt Fusarium Wilt Root fungus living in soil Disease",
+    "body": "You may notice lower leaves turn yellow, droop down, and plants suddenly dry up. Cutting the stem shows brown lines inside. For quick control: Pour root drench around plant bases: mix 30 grams Carbendazim in 15 liters of water and pour near roots. Organic option: Pour 150 grams Trichoderma powder mixed in 15 liters of water around roots, plus 200 liters Jeevamrut per acre. Drain standing rainwater fast, do not damage roots while weeding, and pull out dead plants."
+  },
+  {
+    "id": "disease-cotton___healthy",
+    "category": "Cotton Healthy",
+    "crop": "Cotton",
+    "title": "Managing Healthy Leaf in Cotton",
+    "keywords": "Cotton Healthy Leaf Healthy None — leaf looks healthy Healthy",
+    "body": "You may notice even green leaf with clean veins, no spots, no holes, and no curling. No chemical medicine is needed. Organic option: Give 200 liters Jeevamrut per acre with field water every 15 days to keep soil alive and healthy. Walk the field once a week in the morning to catch pests early."
+  },
+  {
+    "id": "disease-cotton___powdery_mildew",
+    "category": "Cotton Disease",
+    "crop": "Cotton",
+    "title": "Managing Powdery Mildew in Cotton",
+    "keywords": "Cotton Powdery Mildew Powdery Mildew White powdery fungus Disease",
+    "body": "You may notice white chalk-like powder coats the leaves, making them turn yellow. For quick control: Mix 40 grams Wettable Sulphur OR 15 ml Hexaconazole in a 15-liter spray pump. Organic option: Mix 45 ml Neem Oil with a pinch of baking soda in a 15-liter pump, or spray sour buttermilk mixed with water (1 liter buttermilk in 10 liters water). Do not spray Sulphur if the afternoon weather is hotter than 35 degrees."
+  },
+  {
+    "id": "disease-cotton___target_spot",
+    "category": "Cotton Disease",
+    "crop": "Cotton",
+    "title": "Managing Target Spot in Cotton",
+    "keywords": "Cotton Target Spot Target spot Leaf-spot fungus Disease",
+    "body": "You may notice round reddish-brown spots with ring patterns inside, causing lower leaves to drop early. For quick control: Mix 15 ml Azoxystrobin + Difenoconazole fungicide in one 15-liter water pump. Organic option: Mix 75 grams Trichoderma bio-powder in a 15-liter pump and spray lower leaves early. Avoid standing water and keep plants spaced wide enough for air to pass."
+  },
+  {
+    "id": "disease-maize___common_rust",
+    "category": "Maize Disease",
+    "crop": "Maize",
+    "title": "Managing Common Rust in Maize",
+    "keywords": "Maize Common Rust Common Rust Rust fungus spread by cool damp air Disease",
+    "body": "You may notice small dusty cinnamon-brown raised bumps on both sides of the leaf. For quick control: Mix 40 grams Mancozeb OR 15 ml Propiconazole in a 15-liter spray pump. Organic option: Mix 75 grams Trichoderma powder OR 45 ml Neem Oil in a 15-liter water pump. Watch the crop closely in cool, misty weather and never spray right before rain."
+  },
+  {
+    "id": "disease-maize___gray_leaf_spot",
+    "category": "Maize Disease",
+    "crop": "Maize",
+    "title": "Managing Gray Leaf Spot in Maize",
+    "keywords": "Maize Gray Leaf Spot Gray Leaf Spot Leaf fungus in damp weather Disease",
+    "body": "You may notice long gray or tan rectangular patches running straight along leaf lines. For quick control: Mix 15 ml Propiconazole OR 15 ml Tebuconazole in one 15-liter spray pump. Organic option: Pluck badly spotted bottom leaves and spray 75 grams Trichoderma bio-powder per 15-liter pump. Clear and burn old sick leaves after harvest so the fungus does not stay in the field."
+  },
+  {
+    "id": "disease-maize___healthy",
+    "category": "Maize Healthy",
+    "crop": "Maize",
+    "title": "Managing Healthy Leaf in Maize",
+    "keywords": "Maize Healthy Leaf Healthy None — leaf looks healthy Healthy",
+    "body": "You may notice strong dark-green leaf with no brown bumps or dried patches. No chemical spray needed. Organic option: Give Jeevamrut and compost when plants reach knee height. Check inside the top leaf funnel every week for tiny armyworm holes."
+  },
+  {
+    "id": "disease-maize___northern_leaf_blight",
+    "category": "Maize Disease",
+    "crop": "Maize",
+    "title": "Managing Northern Leaf Blight in Maize",
+    "keywords": "Maize Northern Leaf Blight Northern Leaf Blight Leaf blight fungus Disease",
+    "body": "You may notice long cigar-shaped gray or tan dead patches stretching across leaves. For quick control: Mix 40 grams Mancozeb OR 15 ml Azoxystrobin in a 15-liter spray pump. Organic option: Mix 150 grams Pseudomonas bio-powder in a 15-liter pump and spray as soon as first patches appear. Drain rainwater well so leaves do not stay wet all day."
+  },
+  {
+    "id": "disease-rice___bacterial_leaf_blight",
+    "category": "Rice Disease",
+    "crop": "Rice",
+    "title": "Managing Bacterial Leaf Blight in Rice",
+    "keywords": "Rice Bacterial Leaf Blight bacterial leaf blight Bacterial leaf infection Disease",
+    "body": "You may notice wavy yellow-to-straw drying stripes starting from the tips and edges of paddy leaves. For quick control: Mix 40 grams Copper Oxychloride plus 1.5 grams Streptocycline in a 15-liter spray pump. Organic option: Soak 200 grams fresh cow dung in 10 liters water, strain through cloth, and spray — OR mix 150 grams Pseudomonas bio-powder per 15-liter pump. Drain standing paddy water for a few days and stop water from flowing into neighboring healthy plots."
+  },
+  {
+    "id": "disease-rice___bacterial_leaf_streak",
+    "category": "Rice Disease",
+    "crop": "Rice",
+    "title": "Managing Bacterial Leaf Streak in Rice",
+    "keywords": "Rice Bacterial Leaf Streak bacterial leaf streak Bacterial streak infection Disease",
+    "body": "You may notice thin dark-green wet streaks between leaf veins with yellow edges. For quick control: Mix 30 grams Copper Hydroxide plus 1.5 grams Streptocycline in one 15-liter pump. Organic option: Spray 150 grams Pseudomonas bio-powder in a 15-liter pump and remove badly affected clumps. Be gentle while weeding so leaves do not tear and let bacteria enter."
+  },
+  {
+    "id": "disease-rice___bacterial_panicle_blight",
+    "category": "Rice Disease",
+    "crop": "Rice",
+    "title": "Managing Bacterial Panicle Blight in Rice",
+    "keywords": "Rice Bacterial Panicle Blight bacterial panicle blight Grain panicle bacteria Disease",
+    "body": "You may notice upright empty pale-straw grains with brown bases that fail to fill. For quick control: Mix 30 ml Kasugamycin OR 40 grams Copper Oxychloride in a 15-liter pump at booting stage. Organic option: Before sowing, soak seeds in warm water (52 degrees) for 10 minutes, and spray Bacillus subtilis bio-powder (75 grams per pump) before ears emerge. Warm nights above 28 degrees and high humidity at flowering increase risk."
+  },
+  {
+    "id": "disease-rice___blast",
+    "category": "Rice Disease",
+    "crop": "Rice",
+    "title": "Managing Rice Blast in Rice",
+    "keywords": "Rice Rice Blast blast Blast fungus Disease",
+    "body": "You may notice diamond-shaped leaf spots with gray centers and dark brown borders. For quick control: Mix 9 grams Tricyclazole OR 22 ml Isoprothiolane in a 15-liter spray pump. Organic option: Spray 150 grams Pseudomonas bio-powder per 15-liter pump and mix paddy husk ash into the soil. Stop extra urea top-dressing and keep only shallow water (2 to 3 cm) in the field."
+  },
+  {
+    "id": "disease-rice___brown_spot",
+    "category": "Rice Disease",
+    "crop": "Rice",
+    "title": "Managing Brown Spot in Rice",
+    "keywords": "Rice Brown Spot brown spot Leaf spot fungus in weak soil Disease",
+    "body": "You may notice small round dark-brown sesame-seed-like spots with yellow rings scattered on leaves. For quick control: Mix 15 ml Propiconazole OR 40 grams Mancozeb in one 15-liter spray pump. Organic option: Mix 75 grams Trichoderma bio-powder in a 15-liter pump and coat seeds before sowing. This usually strikes fields that lack nutrients or moisture — feed the soil first."
+  },
+  {
+    "id": "disease-rice___dead_heart",
+    "category": "Rice Pest",
+    "crop": "Rice",
+    "title": "Managing Rice Stem Borer (Dead Heart) in Rice",
+    "keywords": "Rice Rice Stem Borer (Dead Heart) dead heart Stem-boring caterpillar Pest",
+    "body": "You may notice the center shoot dries up straw-yellow and pulls out easily by hand. For quick control: Broadcast granular medicine into wet paddy: 7.5 kg Cartap OR 4 kg Chlorantraniliprole granules per acre. Organic option: Spray half a liter Agniastra per 15-liter pump, or hang 4 pheromone traps and helpful Trichogramma cards per acre. Snip off tips of paddy seedlings before transplanting to remove hidden eggs."
+  },
+  {
+    "id": "disease-rice___downy_mildew",
+    "category": "Rice Disease",
+    "crop": "Rice",
+    "title": "Managing Rice Downy Mildew in Rice",
+    "keywords": "Rice Rice Downy Mildew downy mildew Water-borne nursery fungus Disease",
+    "body": "You may notice pale twisted shoots with a white powdery fuzz underneath the leaves. For quick control: Mix 40 grams Metalaxyl + Mancozeb fungicide in one 15-liter spray pump. Organic option: Pull out stunted plants early and spray Neem Oil (45 ml) + Pseudomonas (100 grams) per 15-liter pump. Do not flood young nurseries right after sowing."
+  },
+  {
+    "id": "disease-rice___hispa",
+    "category": "Rice Pest",
+    "crop": "Rice",
+    "title": "Managing Rice Hispa in Rice",
+    "keywords": "Rice Rice Hispa hispa Small spiny blue-black beetles Pest",
+    "body": "You may notice white paper-like scraped lines running along leaves, making the crop look scorched. For quick control: Mix 30 ml Chlorpyrifos OR 30 ml Quinalphos in one 15-liter spray pump. Organic option: Spray homemade Neemastra (half liter per 15-liter pump) and trim heavily damaged leaf tips. Cut tall grassy weeds around bunds where beetles hide."
+  },
+  {
+    "id": "disease-rice___normal",
+    "category": "Rice Healthy",
+    "crop": "Rice",
+    "title": "Managing Healthy Leaf in Rice",
+    "keywords": "Rice Healthy Leaf normal None — leaf looks healthy Healthy",
+    "body": "You may notice clean upright green paddy leaf without diamond spots or yellow tips. No chemical spray needed. Organic option: Give 200 liters Jeevamrut per acre every 15 days for strong roots. Keep shallow water (2 to 3 cm) and check leaves once a week."
+  },
+  {
+    "id": "disease-rice___tungro",
+    "category": "Rice Disease",
+    "crop": "Rice",
+    "title": "Managing Rice Tungro Virus in Rice",
+    "keywords": "Rice Rice Tungro Virus tungro Virus spread by green leafhoppers Disease",
+    "body": "You may notice plants remain short and leaves turn bright yellow-orange from the tip down. No spray cures the virus once inside — stop the green hoppers fast by mixing 5 ml Imidacloprid OR 4 grams Thiamethoxam in a 15-liter pump. Organic option: Pull out and bury yellow sick plants right away, then spray Neem Oil (60 ml per 15-liter pump) to keep hoppers away. Never transplant yellow sick seedlings from the nursery."
+  }
+]

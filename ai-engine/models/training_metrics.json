@@ -1,0 +1,77 @@
+{
+  "trainedAt": "2026-12-11T09:36:16.612913+00:00",
+  "datasetDir": "C:\\Documents\\EDI PROJECT\\EDI _1\\DATASETS (Balanced 22-class FarmMind_Split + Cotton-Original + cottondataset)",
+  "numClasses": 22,
+  "classes": [
+    "Cotton___Aphids",
+    "Cotton___Army_worm",
+    "Cotton___Bacterial_Blight",
+    "Cotton___Curl_Virus",
+    "Cotton___Fusarium_Wilt",
+    "Cotton___Healthy",
+    "Cotton___Powdery_Mildew",
+    "Cotton___Target_spot",
+    "Maize___Common_Rust",
+    "Maize___Gray_Leaf_Spot",
+    "Maize___Healthy",
+    "Maize___Northern_Leaf_Blight",
+    "Rice___bacterial_leaf_blight",
+    "Rice___bacterial_leaf_streak",
+    "Rice___bacterial_panicle_blight",
+    "Rice___blast",
+    "Rice___brown_spot",
+    "Rice___dead_heart",
+    "Rice___downy_mildew",
+    "Rice___hispa",
+    "Rice___normal",
+    "Rice___tungro"
+  ],
+  "splitCounts": {
+    "train": 7572,
+    "validation": 1956,
+    "test": 2665
+  },
+  "trainingSeconds": 565.3,
+  "stage1ValAccHistory": [
+    72.96,
+    78.27,
+    81.9,
+    83.44
+  ],
+  "stage2ValAccHistory": [
+    84.71,
+    87.73,
+    87.53,
+    89.72
+  ],
+  "artifacts": {
+    "keras": {
+      "path": "C:\\Documents\\EDI PROJECT\\EDI _1\\FarmMind\\ai-engine\\models\\farmmind_mobilenetv3.keras",
+      "sizeMb": 30.83
+    },
+    "tflite_fp16": {
+      "path": "C:\\Documents\\EDI PROJECT\\EDI _1\\FarmMind\\ai-engine\\models\\farmmind_mobilenetv3_fp16.tflite",
+      "sizeMb": 6.13
+    },
+    "tflite_int8": {
+      "path": "C:\\Documents\\EDI PROJECT\\EDI _1\\FarmMind\\ai-engine\\models\\farmmind_mobilenetv3_int8.tflite",
+      "sizeMb": 3.34
+    },
+    "labels": "C:\\Documents\\EDI PROJECT\\EDI _1\\FarmMind\\ai-engine\\models\\labels.json"
+  },
+  "evaluation": {
+    "keras_fp32": {
+      "accuracy_pct": 89.87,
+      "macro_precision": 0.8983,
+      "macro_recall": 0.8936,
+      "macro_f1": 0.8919,
+      "avg_latency_ms": 6.45,
+      "samples": 2665
+    },
+    "tflite_fp16": {
+      "accuracy_pct": 89.83,
+      "avg_latency_ms": 11.45,
+      "samples": 600
+    }
+  }
+}

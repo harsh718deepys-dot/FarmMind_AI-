@@ -13,9 +13,13 @@ IMAGE_SIZE = (224, 224)
 BATCH_SIZE = 32
 SEED = 42
 
-DEFAULT_SPLIT_DIR = os.path.abspath(os.path.join(
+_LOCAL_SPLIT = os.path.abspath(os.path.join(
     os.path.dirname(__file__), "..", "..", "DATASETS", "FarmMind_Split"
 ))
+_PARENT_SPLIT = os.path.abspath(os.path.join(
+    os.path.dirname(__file__), "..", "..", "..", "DATASETS", "FarmMind_Split"
+))
+DEFAULT_SPLIT_DIR = _LOCAL_SPLIT if os.path.isdir(_LOCAL_SPLIT) else _PARENT_SPLIT
 
 def get_class_names(split_dir=DEFAULT_SPLIT_DIR):
     """

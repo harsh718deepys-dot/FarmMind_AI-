@@ -1,0 +1,389 @@
+/* FarmMind AI — Premium Smart Agriculture Design System (Bootstrap 5 + Design Tokens) */
+
+:root {
+  --fm-primary: #244C35;
+  --fm-primary-hover: #1B3A28;
+  --fm-secondary: #477B45;
+  --fm-lime: #75E957;
+  --fm-lime-hover: #64DA46;
+  --fm-pale: #E8F5E5;
+  --fm-pale-card: #DDF5D5;
+  --fm-bg: #F8F7F1;
+  --fm-dark: #10130F;
+  --fm-surface: #FFFFFF;
+  --fm-gold: #E5A94B;
+  --fm-text: #25352B;
+  --fm-text-muted: #66756A;
+  --fm-border: #E2E7DF;
+  --fm-warning-bg: #FEF4E2;
+  --fm-warning-text: #8A5300;
+  --fm-danger-bg: #FDECEA;
+  --fm-danger-text: #991B1B;
+  --fm-radius-card: 1.5rem;
+  --fm-radius-md: 1.125rem;
+  --fm-radius-pill: 999px;
+  --fm-shadow-sm: 0 4px 18px rgba(16, 19, 15, 0.05);
+  --fm-shadow-md: 0 12px 32px rgba(36, 76, 53, 0.12);
+  --fm-shadow-lime: 0 8px 24px rgba(117, 233, 87, 0.32);
+
+  /* Bootstrap 5 Variable Overrides */
+  --bs-primary: #244C35;
+  --bs-primary-rgb: 36, 76, 53;
+  --bs-secondary: #477B45;
+  --bs-secondary-rgb: 71, 123, 69;
+  --bs-body-bg: #F8F7F1;
+  --bs-body-color: #25352B;
+  --bs-border-color: #E2E7DF;
+  --bs-link-color: #244C35;
+  --bs-link-hover-color: #1B3A28;
+}
+
+html,
+body,
+#root {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--fm-bg);
+  color: var(--fm-text);
+  font-family: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fm-display {
+  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* Premium Interactive Buttons */
+.btn-fm-primary {
+  background-color: var(--fm-primary);
+  border-color: var(--fm-primary);
+  color: #FFFFFF;
+  border-radius: var(--fm-radius-pill);
+  font-weight: 600;
+  min-height: 46px;
+  padding: 0.65rem 1.4rem;
+  transition: background-color 180ms ease, transform 160ms ease, box-shadow 180ms ease;
+}
+
+.btn-fm-primary:hover,
+.btn-fm-primary:focus {
+  background-color: var(--fm-primary-hover);
+  border-color: var(--fm-primary-hover);
+  color: #FFFFFF;
+  box-shadow: var(--fm-shadow-md);
+}
+
+.btn-fm-primary:active,
+.btn-fm-lime:active,
+.btn-fm-secondary:active {
+  transform: scale(0.98);
+}
+
+.btn-fm-lime {
+  background-color: var(--fm-lime);
+  border: none;
+  color: var(--fm-dark);
+  border-radius: var(--fm-radius-pill);
+  font-weight: 700;
+  min-height: 48px;
+  padding: 0.7rem 1.5rem;
+  box-shadow: var(--fm-shadow-lime);
+  transition: background-color 180ms ease, transform 160ms ease, box-shadow 180ms ease;
+}
+
+.btn-fm-lime:hover,
+.btn-fm-lime:focus {
+  background-color: var(--fm-lime-hover);
+  color: var(--fm-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(117, 233, 87, 0.42);
+}
+
+.btn-fm-secondary {
+  background-color: var(--fm-surface);
+  border: 1.5px solid var(--fm-border);
+  color: var(--fm-text);
+  border-radius: var(--fm-radius-pill);
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.btn-fm-secondary:hover {
+  background-color: var(--fm-pale);
+  border-color: var(--fm-secondary);
+  color: var(--fm-primary);
+}
+
+/* Surfaces & Contrasting Crop Cards */
+.fm-card {
+  background-color: var(--fm-surface);
+  border: 1px solid rgba(36, 76, 53, 0.06);
+  border-radius: var(--fm-radius-card);
+  box-shadow: var(--fm-shadow-sm);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.fm-card-hover {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.fm-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--fm-shadow-md);
+}
+
+.fm-dark-card {
+  background-color: var(--fm-dark);
+  color: #FFFFFF;
+  border-radius: var(--fm-radius-card);
+  box-shadow: 0 12px 28px rgba(16, 19, 15, 0.18);
+}
+
+.fm-pale-card {
+  background-color: var(--fm-pale);
+  color: var(--fm-text);
+  border-radius: var(--fm-radius-card);
+}
+
+.fm-crop-card {
+  border-radius: var(--fm-radius-card);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.fm-crop-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--fm-shadow-md);
+}
+
+.fm-crop-card-cotton {
+  background-color: var(--fm-pale-card);
+  color: var(--fm-dark);
+}
+
+.fm-crop-card-maize {
+  background-color: var(--fm-dark);
+  color: #FFFFFF;
+}
+
+.fm-crop-card-rice {
+  background-color: var(--fm-surface);
+  color: var(--fm-text);
+  border: 1px solid var(--fm-border);
+  box-shadow: var(--fm-shadow-sm);
+}
+
+.fm-crop-thumb {
+  width: 96px;
+  height: 108px;
+  border-radius: 1.125rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Status Pills & Badges */
+.fm-badge-fresh {
+  background-color: var(--fm-pale) !important;
+  color: var(--fm-primary) !important;
+  font-weight: 600;
+}
+
+.fm-badge-lime {
+  background-color: var(--fm-lime) !important;
+  color: var(--fm-dark) !important;
+  font-weight: 700;
+}
+
+.fm-badge-gold {
+  background-color: var(--fm-warning-bg) !important;
+  color: var(--fm-warning-text) !important;
+  font-weight: 600;
+}
+
+.fm-badge-danger {
+  background-color: var(--fm-danger-bg) !important;
+  color: var(--fm-danger-text) !important;
+  font-weight: 600;
+}
+
+/* Landing Hero Immersion */
+.fm-landing-hero {
+  position: relative;
+  min-height: 92vh;
+  background-size: cover;
+  background-position: center;
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+.fm-landing-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 19, 15, 0.52) 0%,
+    rgba(16, 19, 15, 0.44) 45%,
+    rgba(16, 19, 15, 0.88) 100%
+  );
+}
+
+.fm-glass-pill {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
+.fm-glass-tile {
+  background: rgba(16, 19, 15, 0.54);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1.125rem;
+  color: #FFFFFF;
+}
+
+/* Crop Intelligence Hero & Tabs */
+.fm-crop-hero {
+  position: relative;
+  min-height: 250px;
+  border-radius: var(--fm-radius-card);
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+.fm-crop-hero-scrim {
+  position: relative;
+  z-index: 1;
+  min-height: 250px;
+  background: linear-gradient(180deg, rgba(16, 19, 15, 0.18) 0%, rgba(16, 19, 15, 0.84) 100%);
+}
+
+.fm-pill-tab {
+  border-radius: var(--fm-radius-pill) !important;
+  font-weight: 600;
+  font-size: 0.84rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--fm-border) !important;
+  background: var(--fm-surface) !important;
+  color: var(--fm-text-muted) !important;
+  white-space: nowrap;
+  transition: all 160ms ease;
+}
+
+.fm-pill-tab.active {
+  background: var(--fm-lime) !important;
+  border-color: var(--fm-lime) !important;
+  color: var(--fm-dark) !important;
+  font-weight: 700;
+}
+
+/* Disease Scan Dropzone */
+.fm-upload-zone {
+  background-color: var(--fm-pale);
+  border: 2px dashed var(--fm-secondary);
+  border-radius: var(--fm-radius-card);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease;
+}
+
+.fm-upload-zone:hover {
+  background-color: #DCF2D6;
+  border-color: var(--fm-primary);
+}
+
+/* Weather Atmospheric Hero */
+.fm-weather-hero {
+  background: linear-gradient(135deg, #3A8AE3 0%, #61AFF7 60%, #8ACAFC 100%);
+  color: #FFFFFF;
+  border-radius: var(--fm-radius-card);
+  box-shadow: 0 12px 30px rgba(58, 138, 227, 0.24);
+}
+
+/* Floating Circle Action Buttons & Mobile Bottom Bar */
+.fm-fab-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--fm-lime);
+  color: var(--fm-dark);
+  border: 4px solid #FFFFFF;
+  box-shadow: var(--fm-shadow-lime);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.fm-fab-circle:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.fm-scan-center-btn {
+  width: 58px;
+  height: 58px;
+  margin-top: -28px;
+  border-radius: 50%;
+  background-color: var(--fm-lime);
+  color: var(--fm-dark);
+  border: 4px solid #FFFFFF;
+  box-shadow: var(--fm-shadow-lime);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 160ms ease;
+}
+
+.fm-scan-center-btn:active {
+  transform: scale(0.95);
+}
+
+/* Subtle Page Entrance */
+@keyframes fmFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fm-animate-in {
+  animation: fmFadeUp 240ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-animate-in,
+  .fm-card-hover,
+  .fm-crop-card,
+  .btn-fm-primary,
+  .btn-fm-lime,
+  .btn-fm-secondary {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Mobile bottom nav spacing */
+.fm-page-wrap {
+  padding-bottom: 7.25rem;
+}
+
+@media (min-width: 768px) {
+  .fm-page-wrap {
+    padding-bottom: 2.75rem;
+  }
+}

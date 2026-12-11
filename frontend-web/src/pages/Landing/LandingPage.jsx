@@ -1,645 +1,453 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import {
+  Container, Row, Col, Navbar, Nav, Button, Card, Accordion, ButtonGroup
+} from 'react-bootstrap';
+import {
+  Sprout, ScanLine, ShieldCheck, CloudRain, WifiOff, Users,
+  TrendingUp, ArrowRight, CheckCircle2, Droplets, Calendar, HelpCircle, Bot, Sparkles
+} from 'lucide-react';
 import { useFarmMind } from '../../context/FarmMindContext';
-import heroLeafImg from '../../assets/hero-leaf.jpg';
+import { getCropMedia } from '../../data/cropMedia';
+import landingHeroImg from '../../assets/landing-farmland.jpg';
 import maizeScanImg from '../../assets/maize-scan.jpg';
 
-const LANDING_I18N = {
+const LANDING_COPY = {
   en: {
     nav_home: 'Home',
     nav_features: 'Features',
+    nav_crops: 'Crops',
     nav_how: 'How It Works',
-    nav_about: 'About',
-    nav_login: 'Login',
-    nav_get_started: 'Get Started',
-    hero_trust: 'Intelligent Agriculture for Cotton, Maize & Rice Farmers',
-    hero_title: 'Grow Smarter with AI-Powered Farming',
-    hero_subtitle: 'Detect crop diseases early, discover effective treatments, and monitor crop health with intelligent agricultural technology.',
-    hero_cta_secondary: 'Explore Features',
-    hero_card1_tag: 'LEAF ANALYSIS',
-    hero_card1_title: 'Early Symptom Check',
-    hero_card1_sub: 'Treatment guidance ready',
-    hero_card2_tag: 'CROP PROFILE',
-    hero_card2_title: 'Foliar Health Status',
-    hero_card2_sub: 'Cotton • Growth Log Active',
-    features_heading: 'Everything Your Farm Needs, in One Place',
-    features_subheading: 'Practical computer vision, agronomic guidance, and field tracking built to support daily crop care.',
-    feat1_title: 'AI Disease Detection',
-    feat1_desc: 'Identify crop diseases from leaf images using computer vision.',
-    feat2_title: 'Smart Treatment Recommendations',
-    feat2_desc: 'Get disease-specific treatment and dosage guidance.',
-    feat3_title: 'Organic Alternatives',
-    feat3_desc: 'Discover organic and affordable treatment alternatives.',
-    feat4_title: 'Crop Growth Tracking',
-    feat4_desc: 'Monitor crop development through daily updates and crop profiles.',
-    feat5_title: 'Weather Intelligence',
-    feat5_desc: 'Receive weather-based farming alerts and recommendations.',
-    feat6_title: 'Expert & Farmer Community',
-    feat6_desc: 'Connect with agricultural experts and other farmers.',
-    how_heading: 'How It Works',
-    how_subheading: 'Four straightforward steps from field observation to actionable crop care.',
-    step1_badge: 'Step 1',
-    step1_title: 'Select Your Crop',
-    step1_desc: 'Choose Cotton, Maize, or Rice so the platform applies crop-specific diagnostic models.',
-    step2_badge: 'Step 2',
-    step2_title: 'Upload or Capture Leaf Image',
-    step2_desc: 'Take a focused photo of the affected leaf directly in the field or upload an existing image.',
-    step3_badge: 'Step 3',
-    step3_title: 'AI Detects the Disease',
-    step3_desc: 'Computer vision inspects visible lesions, discoloration, and leaf patterns to identify likely conditions.',
-    step4_badge: 'Step 4',
-    step4_title: 'Receive Treatment Recommendations',
-    step4_desc: 'Review targeted dosage guidance alongside practical organic and affordable treatment options.',
-    offline_badge: 'Offline-First Core Detection',
-    offline_heading: 'Smart Farming, Even Without Internet',
-    offline_desc: 'FarmMind AI is designed with offline-first intelligence, helping farmers access essential crop disease detection capabilities even in areas with limited connectivity.',
-    offline_point1: 'On-device leaf disease screening designed to operate without mobile data.',
-    offline_point2: 'Weather alerts and community discussions sync automatically once connectivity returns.',
-    phone_title: 'FarmMind Scanner',
-    phone_status: 'Offline',
-    phone_tag: 'ON-DEVICE VISION',
-    phone_crop: 'Maize Leaf',
-    phone_result_title: 'Foliar Blight Indicator',
-    phone_result_desc: 'Core disease detection completed locally. View cached treatment steps or sync later for weather updates.',
-    phone_cta: 'View Treatment Guide',
-    cta_heading: 'Your Farm Deserves Smarter Decisions.',
-    cta_desc: 'Start using intelligent crop insights to make better farming decisions.',
-    cta_btn: 'Start with FarmMind AI',
-    footer_tagline: 'Smarter Farming. Healthier Crops. Better Harvests.',
-    footer_desc: 'An AI-powered smart agriculture platform combining computer vision, machine learning, and agricultural intelligence for cotton, maize, and rice farmers.',
-    footer_nav_title: 'Navigation',
-    footer_feat_title: 'Features',
-    footer_feat2: 'Treatment Recommendations',
-    footer_feat4: 'Supported Crops',
-    footer_contact_title: 'Contact',
-    footer_eng: 'AgriTech Engineering',
-    footer_copy: 'Copyright © 2026 FarmMind AI',
-    footer_crops: 'Cotton • Maize • Rice',
+    nav_faq: 'FAQ',
+    login: 'Login',
+    get_started: 'Get Started',
+    explore: 'Explore Features',
+    hero_badge: 'Offline-First Agricultural Intelligence',
+    hero_line1: 'YOUR FARM.',
+    hero_line2: 'SMARTER.',
+    hero_line3: 'GROWTH.',
+    hero_sub: 'Detect crop diseases, monitor growth and make smarter farming decisions with AI-powered intelligence, even without internet.',
+    chip1: 'AI Disease Detection',
+    chip2: 'Crop Growth Tracking',
+    chip3: 'Smart Farming Assistant',
+    feat_title: 'Everything Your Farm Needs, in One Companion',
+    feat_sub: 'Minimal, farmer-ready screens built for fast field decisions — on-device AI, Bio-Khaat recipes, live weather, and mandi rates.',
+    how_title: 'How FarmMind AI Works',
+    crops_title: 'Focused on Cotton, Maize & Rice',
+    offline_title: 'Works Even Without Mobile Data',
+    offline_sub: 'Core leaf disease screening, crop profiles, and treatment guides run right on your phone. Live weather, mandi prices, and cloud records sync automatically once connectivity returns.',
+    faq_title: 'Frequently Asked Questions',
+    cta_title: 'Ready to Protect Your Next Harvest?',
+    cta_sub: 'Create your farmer account, register your farm, and add your crop profiles in minutes.',
   },
   hi: {
     nav_home: 'होम',
     nav_features: 'सुविधाएँ',
-    nav_how: 'यह कैसे काम करता है',
-    nav_about: 'हमारे बारे में',
-    nav_login: 'लॉगिन',
-    nav_get_started: 'शुरू करें',
-    hero_trust: 'कपास, मक्का और धान किसानों के लिए स्मार्ट कृषि तकनीक',
-    hero_title: 'AI-आधारित खेती के साथ समझदारी से आगे बढ़ें',
-    hero_subtitle: 'फसल रोगों की जल्दी पहचान करें, प्रभावी उपचार जानें, और स्मार्ट कृषि तकनीक से फसल स्वास्थ्य की निगरानी करें।',
-    hero_cta_secondary: 'सुविधाएँ देखें',
-    hero_card1_tag: 'पत्ती विश्लेषण',
-    hero_card1_title: 'प्रारंभिक लक्षण जांच',
-    hero_card1_sub: 'उपचार मार्गदर्शन तैयार',
-    hero_card2_tag: 'फसल प्रोफ़ाइल',
-    hero_card2_title: 'पत्ती स्वास्थ्य स्थिति',
-    hero_card2_sub: 'कपास • दैनिक लॉग सक्रिय',
-    features_heading: 'आपके खेत की हर ज़रूरत, एक ही जगह',
-    features_subheading: 'दैनिक फसल देखभाल के लिए व्यावहारिक कंप्यूटर विज़न, कृषि मार्गदर्शन और खेत ट्रैकिंग।',
-    feat1_title: 'AI रोग पहचान',
-    feat1_desc: 'कंप्यूटर विज़न की मदद से पत्ती की तस्वीरों से फसल रोगों की पहचान करें।',
-    feat2_title: 'स्मार्ट उपचार सुझाव',
-    feat2_desc: 'रोग के अनुसार सटीक उपचार और खुराक का मार्गदर्शन प्राप्त करें।',
-    feat3_title: 'जैविक विकल्प',
-    feat3_desc: 'जैविक और किफायती उपचार के विकल्प खोजें।',
-    feat4_title: 'फसल वृद्धि ट्रैकिंग',
-    feat4_desc: 'दैनिक अपडेट और फसल प्रोफ़ाइल के माध्यम से फसल विकास की निगरानी करें।',
-    feat5_title: 'मौसम बुद्धिमत्ता',
-    feat5_desc: 'मौसम आधारित खेती अलर्ट और सुझाव प्राप्त करें।',
-    feat6_title: 'विशेषज्ञ एवं किसान समुदाय',
-    feat6_desc: 'कृषि विशेषज्ञों और अन्य किसानों से जुड़ें।',
-    how_heading: 'यह कैसे काम करता है',
-    how_subheading: 'खेत के निरीक्षण से लेकर सही फसल देखभाल तक चार आसान चरण।',
-    step1_badge: 'चरण 1',
-    step1_title: 'अपनी फसल चुनें',
-    step1_desc: 'कपास, मक्का या धान चुनें ताकि सही फसल मॉडल लागू हो सके।',
-    step2_badge: 'चरण 2',
-    step2_title: 'पत्ती की तस्वीर लें या अपलोड करें',
-    step2_desc: 'खेत में प्रभावित पत्ती की स्पष्ट फोटो लें या गैलरी से चुनें।',
-    step3_badge: 'चरण 3',
-    step3_title: 'AI रोग की पहचान करता है',
-    step3_desc: 'कंप्यूटर विज़न पत्ती के धब्बों और रंग बदलाव का विश्लेषण करता है।',
-    step4_badge: 'चरण 4',
-    step4_title: 'उपचार सुझाव प्राप्त करें',
-    step4_desc: 'सही खुराक के साथ जैविक और किफायती उपचार विकल्प देखें।',
-    offline_badge: 'ऑफ़लाइन-फ़र्स्ट मुख्य पहचान',
-    offline_heading: 'बिना इंटरनेट के भी स्मार्ट खेती',
-    offline_desc: 'FarmMind AI को ऑफ़लाइन-फ़र्स्ट तकनीक के साथ डिज़ाइन किया गया है, जिससे सीमित नेटवर्क वाले क्षेत्रों में भी किसान आवश्यक रोग पहचान का उपयोग कर सकें।',
-    offline_point1: 'बिना मोबाइल डेटा के डिवाइस पर पत्ती रोग जांच की सुविधा।',
-    offline_point2: 'नेटवर्क आने पर मौसम अलर्ट और समुदाय अपडेट स्वतः सिंक होते हैं।',
-    phone_title: 'FarmMind स्कैनर',
-    phone_status: 'ऑफ़लाइन',
-    phone_tag: 'ऑन-डिवाइस विज़न',
-    phone_crop: 'मक्का पत्ती',
-    phone_result_title: 'पत्ती झुलसा संकेत',
-    phone_result_desc: 'मुख्य रोग जांच स्थानीय स्तर पर पूरी हुई। सहेजे गए उपचार चरण देखें या बाद में सिंक करें।',
-    phone_cta: 'उपचार मार्गदर्शिका देखें',
-    cta_heading: 'आपका खेत बेहतर निर्णयों का हकदार है।',
-    cta_desc: 'बेहतर खेती के निर्णय लेने के लिए स्मार्ट फसल जानकारी का उपयोग शुरू करें।',
-    cta_btn: 'FarmMind AI के साथ शुरू करें',
-    footer_tagline: 'स्मार्ट खेती। स्वस्थ फसलें। बेहतर उपज।',
-    footer_desc: 'कपास, मक्का और धान किसानों के लिए कंप्यूटर विज़न, मशीन लर्निंग और कृषि बुद्धिमत्ता को जोड़ने वाला एक स्मार्ट कृषि प्लेटफ़ॉर्म।',
-    footer_nav_title: 'नेविगेशन',
-    footer_feat_title: 'सुविधाएँ',
-    footer_feat2: 'उपचार सुझाव',
-    footer_feat4: 'समर्थित फसलें',
-    footer_contact_title: 'संपर्क',
-    footer_eng: 'एग्रीटेक इंजीनियरिंग',
-    footer_copy: 'कॉपीराइट © 2026 FarmMind AI',
-    footer_crops: 'कपास • मक्का • धान',
+    nav_crops: 'फसलें',
+    nav_how: 'कैसे काम करता है',
+    nav_faq: 'सवाल-जवाब',
+    login: 'लॉगिन',
+    get_started: 'शुरू करें',
+    explore: 'सुविधाएँ देखें',
+    hero_badge: 'ऑफ़लाइन-फ़र्स्ट कृषि इंटेलिजेंस',
+    hero_line1: 'आपका खेत।',
+    hero_line2: 'स्मार्ट निर्णय।',
+    hero_line3: 'बेहतर उपज।',
+    hero_sub: 'बिना इंटरनेट के भी AI की मदद से फसल रोग पहचानें, वृद्धि ट्रैक करें और सही खेती निर्णय लें।',
+    chip1: 'AI रोग पहचान',
+    chip2: 'फसल वृद्धि ट्रैकिंग',
+    chip3: 'स्मार्ट कृषि सहायक',
+    feat_title: 'आपके खेत की हर ज़रूरत, एक स्मार्ट साथी में',
+    feat_sub: 'तेज़ फ़ील्ड निर्णयों के लिए सरल डिज़ाइन — ऑन-डिवाइस AI, जैविक खाद, मौसम और मंडी भाव।',
+    how_title: 'FarmMind AI कैसे काम करता है',
+    crops_title: 'कपास, मक्का और धान के लिए विशेष मॉडल',
+    offline_title: 'बिना इंटरनेट के भी काम करता है',
+    offline_sub: 'पत्ती रोग जांच, फसल प्रोफ़ाइल और उपचार गाइड आपके फ़ोन पर रहते हैं। नेटवर्क आने पर मौसम और मंडी डेटा सिंक होता है।',
+    faq_title: 'अक्सर पूछे जाने वाले प्रश्न',
+    cta_title: 'अपनी अगली फसल की सुरक्षा के लिए तैयार हैं?',
+    cta_sub: 'कुछ ही मिनटों में किसान खाता बनाएं, खेत जोड़ें और फसल प्रोफ़ाइल शुरू करें।',
   },
   mr: {
     nav_home: 'मुख्यपृष्ठ',
     nav_features: 'वैशिष्ट्ये',
-    nav_how: 'हे कसे कार्य करते',
-    nav_about: 'माहिती',
-    nav_login: 'लॉगिन',
-    nav_get_started: 'सुरू करा',
-    hero_trust: 'कापूस, मका आणि भात शेतकऱ्यांसाठी स्मार्ट कृषी तंत्रज्ञान',
-    hero_title: 'AI-आधारित शेतीसह अधिक हुशारीने वाढवा',
-    hero_subtitle: 'पिकांचे रोग लवकर ओळखा, प्रभावी उपचार जाणून घ्या आणि स्मार्ट कृषी तंत्रज्ञानाने पिकांच्या आरोग्यावर लक्ष ठेवा.',
-    hero_cta_secondary: 'वैशिष्ट्ये पहा',
-    hero_card1_tag: 'पान विश्लेषण',
-    hero_card1_title: 'प्रारंभिक लक्षण तपासणी',
-    hero_card1_sub: 'उपचार मार्गदर्शन तयार',
-    hero_card2_tag: 'पीक प्रोफाइल',
-    hero_card2_title: 'पानांची आरोग्य स्थिती',
-    hero_card2_sub: 'कापूस • दैनिक नोंद सक्रिय',
-    features_heading: 'तुमच्या शेताची प्रत्येक गरज, एकाच ठिकाणी',
-    features_subheading: 'दैनंदिन पीक काळजीसाठी उपयुक्त कॉम्प्युटर व्हिजन, कृषी मार्गदर्शन आणि शेत ट्रॅकिंग.',
-    feat1_title: 'AI रोग ओळख',
-    feat1_desc: 'कॉम्प्युटर व्हिजन वापरून पानांच्या छायाचित्रांवरून पिकांचे रोग ओळखा.',
-    feat2_title: 'स्मार्ट उपचार शिफारसी',
-    feat2_desc: 'रोगांनुसार अचूक उपचार आणि योग्य प्रमाणाचे मार्गदर्शन मिळवा.',
-    feat3_title: 'सेंद्रिय पर्याय',
-    feat3_desc: 'सेंद्रिय आणि परवडणारे उपचार पर्याय शोधा.',
-    feat4_title: 'पीक वाढ ट्रॅकिंग',
-    feat4_desc: 'दैनिक अद्यतने आणि पीक प्रोफाइलद्वारे पिकांच्या वाढीवर लक्ष ठेवा.',
-    feat5_title: 'हवामान बुद्धिमत्ता',
-    feat5_desc: 'हवामानावर आधारित शेती सूचना आणि शिफारसी मिळवा.',
-    feat6_title: 'तज्ज्ञ आणि शेतकरी समुदाय',
-    feat6_desc: 'कृषी तज्ज्ञ आणि इतर शेतकऱ्यांशी जोडले जा.',
-    how_heading: 'हे कसे कार्य करते',
-    how_subheading: 'शेतातील निरीक्षणापासून अचूक पीक काळजीपर्यंत चार सोपे टप्पे.',
-    step1_badge: 'टप्पा १',
-    step1_title: 'तुमचे पीक निवडा',
-    step1_desc: 'योग्य निदान मॉडेल लागू होण्यासाठी कापूस, मका किंवा भात निवडा.',
-    step2_badge: 'टप्पा २',
-    step2_title: 'पानाचा फोटो घ्या किंवा अपलोड करा',
-    step2_desc: 'शेतात बाधित पानाचा स्पष्ट फोटो घ्या किंवा गॅलरीतून अपलोड करा.',
-    step3_badge: 'टप्पा ३',
-    step3_title: 'AI रोगाची ओळख करते',
-    step3_desc: 'कॉम्प्युटर व्हिजन पानांवरील डाग आणि रंग बदलांचे विश्लेषण करते.',
-    step4_badge: 'टप्पा ४',
-    step4_title: 'उपचार शिफारसी मिळवा',
-    step4_desc: 'योग्य प्रमाणासह सेंद्रिय आणि परवडणारे उपचार पर्याय पहा.',
-    offline_badge: 'ऑफलाइन-फर्स्ट मुख्य ओळख',
-    offline_heading: 'इंटरनेटशिवायही स्मार्ट शेती',
-    offline_desc: 'FarmMind AI ऑफलाइन-फर्स्ट बुद्धिमत्तेसह तयार केले आहे, ज्यामुळे कमी नेटवर्क असलेल्या भागातही शेतकऱ्यांना आवश्यक पीक रोग ओळख सुविधा वापरता येते.',
-    offline_point1: 'मोबाईल डेटाशिवाय डिव्हाइसवर पानांच्या रोगांची तपासणी.',
-    offline_point2: 'इंटरनेट जोडल्यानंतर हवामान सूचना आणि समुदाय अद्यतने आपोआप सिंक होतात.',
-    phone_title: 'FarmMind स्कॅनर',
-    phone_status: 'ऑफलाइन',
-    phone_tag: 'ऑन-डिव्हाइस व्हिजन',
-    phone_crop: 'मक्याचे पान',
-    phone_result_title: 'पानांचा करपा संकेत',
-    phone_result_desc: 'मुख्य रोग तपासणी स्थानिक पातळीवर पूर्ण झाली. जतन केलेले उपचार पहा किंवा नंतर सिंक करा.',
-    phone_cta: 'उपचार मार्गदर्शक पहा',
-    cta_heading: 'तुमचे शेत अधिक स्मार्ट निर्णयांसाठी पात्र आहे.',
-    cta_desc: 'शेतीचे उत्तम निर्णय घेण्यासाठी स्मार्ट पीक माहितीचा वापर सुरू करा.',
-    cta_btn: 'FarmMind AI सह सुरू करा',
-    footer_tagline: 'स्मार्ट शेती. निरोगी पिके. उत्तम उत्पादन.',
-    footer_desc: 'कापूस, मका आणि भात शेतकऱ्यांसाठी कॉम्प्युटर व्हिजन, मशीन लर्निंग आणि कृषी बुद्धिमत्ता एकत्र आणणारे स्मार्ट कृषी व्यासपीठ.',
-    footer_nav_title: 'नेव्हिगेशन',
-    footer_feat_title: 'वैशिष्ट्ये',
-    footer_feat2: 'उपचार शिफारसी',
-    footer_feat4: 'समर्थित पिके',
-    footer_contact_title: 'संपर्क',
-    footer_eng: 'अ‍ॅग्रीटेक अभियांत्रिकी',
-    footer_copy: 'कॉपीराइट © २०२६ FarmMind AI',
-    footer_crops: 'कापूस • मका • भात',
+    nav_crops: 'पिके',
+    nav_how: 'कसे कार्य करते',
+    nav_faq: 'प्रश्नोत्तरे',
+    login: 'लॉगिन',
+    get_started: 'सुरू करा',
+    explore: 'वैशिष्ट्ये पहा',
+    hero_badge: 'ऑफलाइन-फर्स्ट कृषी बुद्धिमत्ता',
+    hero_line1: 'तुमचे शेत.',
+    hero_line2: 'अधिक स्मार्ट.',
+    hero_line3: 'उत्तम वाढ.',
+    hero_sub: 'इंटरनेटशिवायही AI च्या मदतीने पिकांचे रोग ओळखा, वाढ तपासा आणि योग्य शेती निर्णय घ्या.',
+    chip1: 'AI रोग तपासणी',
+    chip2: 'पीक वाढ नोंद',
+    chip3: 'स्मार्ट कृषी सहाय्यक',
+    feat_title: 'तुमच्या शेताची प्रत्येक गरज, एका स्मार्ट सोबत्यात',
+    feat_sub: 'शेतात झटपट निर्णयांसाठी सोपी रचना — ऑन-डिव्हाइस AI, जैविक खते, हवामान व बाजारभाव.',
+    how_title: 'FarmMind AI कसे कार्य करते',
+    crops_title: 'कापूस, मका आणि भातासाठी विशेष AI',
+    offline_title: 'इंटरनेटशिवायही कार्यरत',
+    offline_sub: 'मुख्य पान रोग तपासणी, पीक प्रोफाइल आणि उपचार माहिती तुमच्या मोबाईलवर राहते. नेटवर्क मिळताच डेटा सिंक होतो.',
+    faq_title: 'नेहमी विचारले जाणारे प्रश्न',
+    cta_title: 'तुमचे पुढील पीक सुरक्षित ठेवण्यासाठी तयार आहात का?',
+    cta_sub: 'काही मिनिटांत तुमचे शेतकरी खाते तयार करा, शेत नोंदवा आणि पीक प्रोफाइल जोडा.',
   },
 };
 
 const LandingPage = () => {
   const navigate = useNavigate();
   const { language, setLanguage } = useFarmMind();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [navExpanded, setNavExpanded] = useState(false);
+  const c = LANDING_COPY[language] || LANDING_COPY.en;
 
-  const dict = LANDING_I18N[language] || LANDING_I18N.en;
-
-  const featureCards = [
-    { icon: 'center_focus_strong', title: dict.feat1_title, desc: dict.feat1_desc },
-    { icon: 'science', title: dict.feat2_title, desc: dict.feat2_desc },
-    { icon: 'spa', title: dict.feat3_title, desc: dict.feat3_desc },
-    { icon: 'monitoring', title: dict.feat4_title, desc: dict.feat4_desc },
-    { icon: 'partly_cloudy_day', title: dict.feat5_title, desc: dict.feat5_desc },
-    { icon: 'groups', title: dict.feat6_title, desc: dict.feat6_desc },
+  const features = [
+    { icon: <ScanLine size={22} />, title: 'AI Crop Disease Detection', desc: 'Capture or upload a leaf photo to screen across 22 Cotton, Maize & Rice classes with HSV severity estimation.' },
+    { icon: <TrendingUp size={22} />, title: 'Crop Growth Tracking', desc: 'Track sowing dates, growth stage milestones, health logs, and harvest countdowns in individual plot profiles.' },
+    { icon: <ShieldCheck size={22} />, title: 'Treatment & Bio-Khaat Guidance', desc: 'Compare targeted chemical dosages alongside verified Jeevamrut, Neemastra, and Agniastra natural recipes.' },
+    { icon: <CloudRain size={22} />, title: 'Weather & Spray Advisory', desc: 'Check live Open-Meteo temperature, rain chance, humidity, and wind conditions before every spray.' },
+    { icon: <WifiOff size={22} />, title: 'Offline-First Synchronization', desc: 'Keep crop logs, scanner inference, and KB answers usable offline with queued sync confirmation.' },
+    { icon: <Users size={22} />, title: 'Mandi Prices, Shops & Experts', desc: 'Check live APMC mandi prices in ₹/quintal, locate agro-shops, and consult agronomy specialists.' },
   ];
 
-  const steps = [
-    { icon: 'grass', badge: dict.step1_badge, title: dict.step1_title, desc: dict.step1_desc },
-    { icon: 'photo_camera', badge: dict.step2_badge, title: dict.step2_title, desc: dict.step2_desc },
-    { icon: 'document_scanner', badge: dict.step3_badge, title: dict.step3_title, desc: dict.step3_desc },
-    { icon: 'assignment_turned_in', badge: dict.step4_badge, title: dict.step4_title, desc: dict.step4_desc },
+  const supportedCrops = [
+    { name: 'Cotton', focus: 'Curl Virus, Fusarium Wilt, Bacterial Blight, Aphids, Armyworm, Target Spot', duration: '~160 days' },
+    { name: 'Maize', focus: 'Common Rust, Gray Leaf Spot, Northern Leaf Blight & stem stage nutrition', duration: '~105 days' },
+    { name: 'Rice', focus: 'Rice Blast, Brown Spot, Bacterial Leaf Blight, Hispa, Dead Heart, Tungro', duration: '~125 days' },
   ];
+
+  const faqs = [
+    { q: 'Does FarmMind AI work without an internet connection?', a: 'Yes. Core crop profiles, saved treatment guides, Bio-Khaat recipes, and on-device TFLite leaf disease screening run offline and sync with the backend once connected.' },
+    { q: 'Which crops and diseases are supported?', a: 'MobileNetV3 covers 22 balanced Cotton, Maize, and Rice conditions including Cotton Leaf Curl Virus (CLCuV), Fusarium Wilt, Rice Blast, and Common Rust.' },
+    { q: 'Can I manage multiple farms or plots?', a: 'Yes. You can register multiple farms with verified State/District/Taluka/Village locations, soil pH, and independent crop profiles.' },
+    { q: 'Which languages are supported?', a: 'English, Hindi (हिन्दी), and Marathi (मराठी) with voice read-aloud and voice input support.' },
+  ];
+
+  const scrollToSection = (id) => (e) => {
+    e?.preventDefault?.();
+    setNavExpanded(false);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
-    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
-      {/* A. Navigation Bar */}
-      <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant/60">
-        <div className="max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between gap-4">
-          <a href="#home" className="flex items-center gap-3 rounded-md shrink-0">
-            <div className="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center shrink-0">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M19.5 4.5C12.5 4.5 6.5 8.5 5.5 16.5C11.5 16.5 17.5 12.5 19.5 4.5Z" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M5.5 16.5L13.5 9.5" stroke="#A5D0B9" strokeWidth="1.8" strokeLinecap="round" />
-                <circle cx="14.5" cy="9" r="1.5" fill="#FFFFFF" />
-                <circle cx="9.5" cy="13" r="1.5" fill="#A5D0B9" />
-                <path d="M4.5 19.5C5.2 17.8 5.5 16.5 5.5 16.5" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </div>
-            <span className="font-title text-[18px] font-semibold text-light-on-surface leading-none">FarmMind AI</span>
-          </a>
+    <div style={{ backgroundColor: 'var(--fm-bg)', color: 'var(--fm-text)' }}>
+      {/* Immersive Full-Screen Agricultural Hero */}
+      <section
+        id="home"
+        className="fm-landing-hero d-flex flex-column justify-content-between"
+        style={{ backgroundImage: `url(${landingHeroImg})` }}
+      >
+        <div className="fm-landing-overlay" />
 
-          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-6 lg:gap-8">
-            <a href="#home" className="text-sm font-semibold text-light-primary hover:text-light-primary-container transition-colors">{dict.nav_home}</a>
-            <a href="#features" className="text-sm font-semibold text-light-on-surface-variant hover:text-light-primary transition-colors">{dict.nav_features}</a>
-            <a href="#how-it-works" className="text-sm font-semibold text-light-on-surface-variant hover:text-light-primary transition-colors">{dict.nav_how}</a>
-            <a href="#about" className="text-sm font-semibold text-light-on-surface-variant hover:text-light-primary transition-colors">{dict.nav_about}</a>
-          </nav>
-
-          <div className="hidden md:flex items-center gap-3 shrink-0">
-            <div role="group" aria-label="Language selector" className="inline-flex items-center p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant/70 gap-1">
-              {[
-                { code: 'en', label: 'EN' },
-                { code: 'hi', label: 'हिन्दी' },
-                { code: 'mr', label: 'मराठी' },
-              ].map((l) => (
-                <button
-                  key={l.code}
-                  type="button"
-                  onClick={() => setLanguage(l.code)}
-                  className={`px-2.5 py-1.5 rounded-sm text-xs font-semibold transition-colors ${
-                    language === l.code
-                      ? 'bg-light-primary text-light-on-primary'
-                      : 'text-light-on-surface-variant hover:text-light-primary'
-                  }`}
-                >
-                  {l.label}
-                </button>
-              ))}
-            </div>
-
-            <button
+        {/* Responsive Transparent Top Navigation */}
+        <Navbar
+          expand="lg"
+          expanded={navExpanded}
+          onToggle={(next) => setNavExpanded(next)}
+          variant="dark"
+          className="position-relative py-3"
+          style={{ zIndex: 5 }}
+        >
+          <Container>
+            <Navbar.Brand
+              as="button"
               type="button"
-              onClick={() => navigate('/login')}
-              className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-transparent text-light-primary text-sm font-semibold hover:bg-light-secondary-container/50 transition-colors"
+              onClick={scrollToSection('home')}
+              className="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 fw-bold text-white"
             >
-              {dict.nav_login}
-            </button>
+              <span
+                className="rounded-3 d-inline-flex align-items-center justify-content-center"
+                style={{ width: 40, height: 40, backgroundColor: '#F8F7F1' }}
+              >
+                <img src="./logo.png" alt="FarmMind AI" style={{ width: 32, height: 32, objectFit: 'contain' }} />
+              </span>
+              <span className="fm-display fs-5 fw-bold text-white">FarmMind AI</span>
+            </Navbar.Brand>
 
-            <button
-              type="button"
-              onClick={() => navigate('/register')}
-              className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-light-primary text-light-on-primary text-sm font-semibold hover:bg-light-primary-container transition-colors"
-            >
-              {dict.nav_get_started}
-            </button>
-          </div>
+            <Navbar.Toggle aria-controls="landing-nav" className="border-light border-opacity-25" />
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            aria-label="Open navigation menu"
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant"
-          >
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
-          </button>
-        </div>
-
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t border-light-outline-variant/60 bg-light-surface-container-lowest px-6 py-5">
-            <nav className="flex flex-col gap-4 mb-5">
-              <a href="#home" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-light-primary">{dict.nav_home}</a>
-              <a href="#features" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-light-on-surface-variant">{dict.nav_features}</a>
-              <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-light-on-surface-variant">{dict.nav_how}</a>
-              <a href="#about" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-light-on-surface-variant">{dict.nav_about}</a>
-            </nav>
-
-            <div className="grid grid-cols-3 p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant/70 gap-1 mb-4">
-              {[
-                { code: 'en', label: 'English' },
-                { code: 'hi', label: 'हिन्दी' },
-                { code: 'mr', label: 'मराठी' },
-              ].map((l) => (
-                <button
-                  key={l.code}
-                  type="button"
-                  onClick={() => setLanguage(l.code)}
-                  className={`py-2 rounded-sm text-xs font-semibold ${
-                    language === l.code ? 'bg-light-primary text-light-on-primary' : 'text-light-on-surface-variant'
-                  }`}
+            <Navbar.Collapse id="landing-nav">
+              <Nav className="mx-auto gap-lg-3 fw-semibold small my-3 my-lg-0">
+                <Nav.Link href="#/" onClick={scrollToSection('home')} className="text-white text-opacity-90">{c.nav_home}</Nav.Link>
+                <Nav.Link href="#/" onClick={scrollToSection('features')} className="text-white text-opacity-90">{c.nav_features}</Nav.Link>
+                <Nav.Link href="#/" onClick={scrollToSection('crops')} className="text-white text-opacity-90">{c.nav_crops}</Nav.Link>
+                <Nav.Link href="#/" onClick={scrollToSection('how-it-works')} className="text-white text-opacity-90">{c.nav_how}</Nav.Link>
+                <Nav.Link href="#/" onClick={scrollToSection('faq')} className="text-white text-opacity-90">{c.nav_faq}</Nav.Link>
+              </Nav>
+              <div className="d-flex flex-wrap align-items-center gap-2">
+                <ButtonGroup size="sm" aria-label="Language selector">
+                  {[
+                    { code: 'en', label: 'EN' },
+                    { code: 'hi', label: 'हिन्दी' },
+                    { code: 'mr', label: 'मराठी' },
+                  ].map((l) => (
+                    <Button
+                      key={l.code}
+                      variant={language === l.code ? 'light' : 'outline-light'}
+                      className="fw-semibold"
+                      style={language === l.code ? { backgroundColor: 'var(--fm-lime)', borderColor: 'var(--fm-lime)', color: 'var(--fm-dark)' } : {}}
+                      onClick={() => setLanguage(l.code)}
+                    >
+                      {l.label}
+                    </Button>
+                  ))}
+                </ButtonGroup>
+                <Button
+                  variant="outline-light"
+                  size="sm"
+                  className="rounded-pill px-3 fw-semibold"
+                  onClick={() => navigate('/login')}
                 >
-                  {l.label}
-                </button>
-              ))}
-            </div>
+                  {c.login}
+                </Button>
+                <Button
+                  size="sm"
+                  className="btn-fm-lime px-3"
+                  style={{ minHeight: 36 }}
+                  onClick={() => navigate('/register')}
+                >
+                  {c.get_started}
+                </Button>
+              </div>
+            </Navbar.Collapse>
+          </Container>
+        </Navbar>
 
-            <div className="flex flex-col gap-3">
-              <button type="button" onClick={() => navigate('/login')} className="w-full py-2.5 rounded-md bg-light-surface-container-low text-light-primary border border-light-outline-variant text-sm font-semibold">
-                {dict.nav_login}
-              </button>
-              <button type="button" onClick={() => navigate('/register')} className="w-full py-3 rounded-md bg-light-primary text-light-on-primary text-sm font-semibold">
-                {dict.nav_get_started}
-              </button>
-            </div>
-          </div>
-        )}
-      </header>
-
-      <main className="flex-1">
-        {/* B. Hero Section */}
-        <section id="home" className="py-12 md:py-20">
-          <div className="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 flex flex-col items-start gap-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-primary">
-                <span className="inline-block w-2 h-2 rounded-full bg-light-primary shrink-0" />
-                <span className="text-xs font-semibold text-light-primary">{dict.hero_trust}</span>
+        {/* Hero Editorial Content + Overlay Feature Labels + Lime CTA */}
+        <Container className="position-relative py-4 py-lg-5 my-auto" style={{ zIndex: 3 }}>
+          <Row className="align-items-end g-4">
+            <Col lg={7}>
+              <div className="d-inline-flex align-items-center gap-2 fm-glass-pill rounded-pill px-3 py-2 small fw-semibold mb-3">
+                <Sparkles size={14} style={{ color: 'var(--fm-lime)' }} />
+                <span>{c.hero_badge}</span>
               </div>
 
-              <h1 className="font-display text-[32px] leading-[38px] md:text-[52px] md:leading-[58px] tracking-[-0.5px] md:tracking-[-1px] font-bold text-light-on-surface">
-                {dict.hero_title}
+              <h1 className="fm-display fw-extrabold mb-3" style={{ fontSize: 'clamp(2.5rem, 6vw, 4.35rem)', lineHeight: 0.98, letterSpacing: '-0.03em' }}>
+                <span className="d-block">{c.hero_line1}</span>
+                <span className="d-block">{c.hero_line2}</span>
+                <span className="d-block" style={{ color: 'var(--fm-lime)' }}>{c.hero_line3}</span>
               </h1>
 
-              <p className="text-lg leading-7 text-light-on-surface-variant max-w-prose">
-                {dict.hero_subtitle}
+              <p className="lead fs-6 text-white text-opacity-90 mb-4" style={{ maxWidth: 520 }}>
+                {c.hero_sub}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <button
-                  type="button"
+              {/* 3 Compact Feature Overlay Labels */}
+              <Row className="g-2 g-md-3 mb-4" style={{ maxWidth: 560 }}>
+                {[
+                  { icon: <ScanLine size={18} style={{ color: 'var(--fm-lime)' }} />, label: c.chip1 },
+                  { icon: <TrendingUp size={18} style={{ color: 'var(--fm-lime)' }} />, label: c.chip2 },
+                  { icon: <Bot size={18} style={{ color: 'var(--fm-lime)' }} />, label: c.chip3 },
+                ].map((chip) => (
+                  <Col xs={4} key={chip.label}>
+                    <div className="fm-glass-tile p-2 p-md-3 text-center h-100 d-flex flex-column align-items-center justify-content-center gap-1">
+                      {chip.icon}
+                      <span style={{ fontSize: 12 }} className="fw-semibold lh-sm">{chip.label}</span>
+                    </div>
+                  </Col>
+                ))}
+              </Row>
+
+              <div className="d-flex flex-wrap align-items-center gap-3">
+                <Button
+                  className="btn-fm-lime d-inline-flex align-items-center gap-3 px-4 py-2"
                   onClick={() => navigate('/register')}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-light-primary text-light-on-primary text-sm font-semibold hover:bg-light-primary-container transition-colors"
                 >
-                  <span>{dict.nav_get_started}</span>
-                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-                </button>
-
-                <a
-                  href="#features"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant text-sm font-semibold hover:bg-light-surface-container-low transition-colors"
+                  <span className="fs-6">{c.get_started}</span>
+                  <span
+                    className="rounded-circle d-inline-flex align-items-center justify-content-center"
+                    style={{ width: 32, height: 32, backgroundColor: 'var(--fm-dark)', color: 'var(--fm-lime)' }}
+                  >
+                    <ArrowRight size={17} />
+                  </span>
+                </Button>
+                <Button
+                  variant="link"
+                  onClick={scrollToSection('features')}
+                  className="text-white fw-semibold text-decoration-none px-2"
                 >
-                  {dict.hero_cta_secondary}
-                </a>
+                  {c.explore} ↓
+                </Button>
               </div>
+            </Col>
+          </Row>
+        </Container>
+      </section>
+
+      {/* Supported Crops Showcase Strip (contrasting cards matching reference) */}
+      <section id="crops" className="py-5">
+        <Container>
+          <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
+            <div>
+              <span className="badge rounded-pill fm-badge-fresh mb-2 px-3 py-2">Cotton • Maize • Rice</span>
+              <h2 className="fm-display fw-bold h2 mb-0" style={{ color: 'var(--fm-primary)' }}>{c.crops_title}</h2>
             </div>
-
-            <div className="lg:col-span-6">
-              <div className="relative rounded-xl overflow-hidden min-h-[440px] sm:min-h-[480px] lg:min-h-[540px] bg-light-surface-container border border-light-outline-variant/60 shadow-sm">
-                <img
-                  src={heroLeafImg}
-                  alt="Healthy green cotton crop leaf being scanned for disease symptoms"
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-
-                <div className="absolute inset-0 pb-28 sm:pb-20 flex items-center justify-center pointer-events-none">
-                  <div className="relative w-44 h-44 md:w-52 md:h-52">
-                    <span className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-light-on-primary rounded-tl-sm" />
-                    <span className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-light-on-primary rounded-tr-sm" />
-                    <span className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-light-on-primary rounded-bl-sm" />
-                    <span className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-light-on-primary rounded-br-sm" />
-                    <div className="absolute top-1/2 left-2 right-2 h-px bg-light-on-primary/70" />
-                  </div>
-                </div>
-
-                <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-light-scrim/60 to-transparent pointer-events-none" />
-
-                <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-md p-3.5 flex items-start gap-3 shadow-sm">
-                    <div className="w-9 h-9 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[20px]" aria-hidden="true">center_focus_strong</span>
-                    </div>
-                    <div className="flex flex-col gap-0.5 min-w-0">
-                      <span className="font-mono text-xs font-medium text-light-primary">{dict.hero_card1_tag}</span>
-                      <span className="font-title text-base font-semibold text-light-on-surface">{dict.hero_card1_title}</span>
-                      <span className="text-sm text-light-on-surface-variant">{dict.hero_card1_sub}</span>
-                    </div>
-                  </div>
-
-                  <div className="bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-md p-3.5 flex items-start gap-3 shadow-sm">
-                    <div className="w-9 h-9 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
-                    </div>
-                    <div className="flex flex-col gap-0.5 min-w-0">
-                      <span className="font-mono text-xs font-medium text-light-primary">{dict.hero_card2_tag}</span>
-                      <span className="font-title text-base font-semibold text-light-on-surface">{dict.hero_card2_title}</span>
-                      <span className="text-sm text-light-on-surface-variant">{dict.hero_card2_sub}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <Button variant="link" className="p-0 fw-semibold text-decoration-none" style={{ color: 'var(--fm-primary)' }} onClick={() => navigate('/register')}>
+              Start a Crop Profile <ArrowRight size={15} />
+            </Button>
           </div>
-        </section>
 
-        {/* C. Core Features Section */}
-        <section id="features" className="py-16 md:py-20 bg-light-surface-container-low border-y border-light-outline-variant/50">
-          <div className="max-w-[1200px] mx-auto px-6 flex flex-col gap-12">
-            <div className="max-w-2xl flex flex-col gap-3">
-              <h2 className="font-display text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] font-bold text-light-on-surface">
-                {dict.features_heading}
-              </h2>
-              <p className="text-lg leading-7 text-light-on-surface-variant">{dict.features_subheading}</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-              {featureCards.map((fc) => (
-                <article key={fc.icon} className="h-full bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-lg p-6 flex flex-col gap-4">
-                  <div className="w-11 h-11 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[22px]" aria-hidden="true">{fc.icon}</span>
-                  </div>
-                  <h3 className="font-title text-lg font-semibold text-light-on-surface">{fc.title}</h3>
-                  <p className="text-base text-light-on-surface-variant">{fc.desc}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* D. How It Works */}
-        <section id="how-it-works" className="py-16 md:py-20">
-          <div className="max-w-[1200px] mx-auto px-6 flex flex-col gap-12">
-            <div className="max-w-2xl flex flex-col gap-3">
-              <h2 className="font-display text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] font-bold text-light-on-surface">
-                {dict.how_heading}
-              </h2>
-              <p className="text-lg leading-7 text-light-on-surface-variant">{dict.how_subheading}</p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-              {steps.map((s) => (
-                <article key={s.icon} className="h-full bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-lg p-5 flex flex-col gap-3.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
-                      <span className="material-symbols-outlined text-[22px]" aria-hidden="true">{s.icon}</span>
+          <Row className="g-3 g-md-4 mb-4">
+            {supportedCrops.map((crop) => {
+              const media = getCropMedia(crop.name);
+              return (
+                <Col md={4} key={crop.name}>
+                  <div className={`fm-crop-card ${media.cardClass} p-3 h-100 d-flex align-items-center gap-3`} onClick={() => navigate('/register')}>
+                    <img src={media.image} alt={crop.name} className="fm-crop-thumb" />
+                    <div className="flex-grow-1">
+                      <div className="d-flex justify-content-between align-items-center mb-1">
+                        <h3 className="h5 fw-bold mb-0">{crop.name}</h3>
+                        <span className={`badge rounded-pill ${media.isDark ? 'fm-badge-lime' : 'fm-badge-fresh'}`}>
+                          {crop.duration}
+                        </span>
+                      </div>
+                      <p className={`small mb-0 ${media.isDark ? 'text-white text-opacity-75' : ''}`} style={!media.isDark ? { color: 'var(--fm-text-muted)' } : undefined}>
+                        {crop.focus}
+                      </p>
                     </div>
-                    <span className="text-xs font-semibold text-light-primary bg-light-secondary-container px-2.5 py-1 rounded-full">{s.badge}</span>
                   </div>
-                  <h3 className="text-sm font-semibold text-light-on-surface">{s.title}</h3>
-                  <p className="text-sm text-light-on-surface-variant">{s.desc}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+                </Col>
+              );
+            })}
+          </Row>
 
-        {/* F. Offline-First AI Section */}
-        <section id="about" className="py-16 md:py-20 bg-light-surface-container-low border-y border-light-outline-variant/50">
-          <div className="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 flex flex-col items-start gap-5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-secondary-container text-light-primary text-xs font-semibold">
-                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_off</span>
-                <span>{dict.offline_badge}</span>
-              </span>
-
-              <h2 className="font-display text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] font-bold text-light-on-surface">
-                {dict.offline_heading}
-              </h2>
-
-              <p className="text-lg leading-7 text-light-on-surface-variant max-w-prose">{dict.offline_desc}</p>
-
-              <div className="flex flex-col gap-3 pt-2">
-                <div className="flex items-start gap-3">
-                  <span className="material-symbols-outlined text-[20px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
-                  <span className="text-base text-light-on-surface">{dict.offline_point1}</span>
+          {/* Dark Contrast Offline Architecture Highlight */}
+          <div className="fm-dark-card p-4 p-md-5">
+            <Row className="g-4 align-items-center">
+              <Col lg={7}>
+                <span className="badge rounded-pill fm-badge-lime px-3 py-2 mb-3">Offline-First Ready</span>
+                <h3 className="fm-display fw-bold h3 text-white mb-2">{c.offline_title}</h3>
+                <p className="text-white text-opacity-75 mb-3">{c.offline_sub}</p>
+                <div className="d-flex flex-column gap-2 small text-white text-opacity-90">
+                  <span className="d-flex align-items-center gap-2"><CheckCircle2 size={16} style={{ color: 'var(--fm-lime)' }} /> On-device MobileNetV3 TFLite leaf disease screening</span>
+                  <span className="d-flex align-items-center gap-2"><Droplets size={16} style={{ color: 'var(--fm-lime)' }} /> Saved irrigation, fertilizer schedules &amp; weather advisories</span>
                 </div>
-                <div className="flex items-start gap-3">
-                  <span className="material-symbols-outlined text-[20px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
-                  <span className="text-base text-light-on-surface">{dict.offline_point2}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 flex justify-center">
-              <div className="w-full max-w-[360px] bg-light-inverse-surface rounded-xl p-3 shadow-sm border border-light-outline-variant">
-                <div className="bg-light-surface rounded-lg overflow-hidden flex flex-col">
-                  <div className="px-4 py-3 bg-light-surface-container-lowest border-b border-light-outline-variant/60 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">eco</span>
-                      <span className="text-sm font-semibold text-light-on-surface">{dict.phone_title}</span>
+              </Col>
+              <Col lg={5}>
+                <Card className="border-0 rounded-4 overflow-hidden bg-white text-dark">
+                  <img src={maizeScanImg} alt="Leaf inspection sample" className="w-100 object-fit-cover" style={{ height: 180 }} />
+                  <Card.Body className="p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                      <div className="small fw-bold" style={{ color: 'var(--fm-secondary)' }}>AI SCANNER</div>
+                      <div className="fw-bold small">22 Disease &amp; Pest Classes</div>
                     </div>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-primary text-xs font-semibold">
-                      <span className="material-symbols-outlined text-[14px]" aria-hidden="true">cloud_off</span>
-                      <span>{dict.phone_status}</span>
-                    </span>
-                  </div>
+                    <Button size="sm" className="btn-fm-lime" style={{ minHeight: 38 }} onClick={() => navigate('/register')}>
+                      Try Free →
+                    </Button>
+                  </Card.Body>
+                </Card>
+              </Col>
+            </Row>
+          </div>
+        </Container>
+      </section>
 
-                  <div className="relative aspect-[4/3] bg-light-surface-container overflow-hidden">
-                    <img
-                      src={maizeScanImg}
-                      alt="Close-up maize leaf for offline AI disease scanning"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-4 border-2 border-light-on-primary/80 rounded-md pointer-events-none" />
-                  </div>
-
-                  <div className="p-4 flex flex-col gap-3 bg-light-surface-container-lowest">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-medium text-light-primary">{dict.phone_tag}</span>
-                      <span className="text-xs font-semibold text-light-on-surface-variant">{dict.phone_crop}</span>
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <h3 className="font-title text-base font-semibold text-light-on-surface">{dict.phone_result_title}</h3>
-                      <p className="text-sm text-light-on-surface-variant">{dict.phone_result_desc}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => navigate('/disease-detection')}
-                      className="w-full py-2.5 px-4 rounded-md bg-light-primary text-light-on-primary text-center text-sm font-semibold hover:bg-light-primary-container transition-colors"
+      {/* Features Grid */}
+      <section id="features" className="py-5 bg-white border-top border-bottom">
+        <Container>
+          <div className="mb-4" style={{ maxWidth: 660 }}>
+            <h2 className="fm-display fw-bold h2 mb-2" style={{ color: 'var(--fm-primary)' }}>{c.feat_title}</h2>
+            <p className="mb-0" style={{ color: 'var(--fm-text-muted)' }}>{c.feat_sub}</p>
+          </div>
+          <Row className="g-3 g-md-4">
+            {features.map((f) => (
+              <Col md={6} lg={4} key={f.title}>
+                <Card className="fm-card fm-card-hover h-100">
+                  <Card.Body className="p-4 d-flex flex-column gap-3">
+                    <div
+                      className="rounded-circle d-inline-flex align-items-center justify-content-center"
+                      style={{ width: 48, height: 48, backgroundColor: 'var(--fm-pale)', color: 'var(--fm-primary)' }}
                     >
-                      {dict.phone_cta}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
+                      {f.icon}
+                    </div>
+                    <h3 className="h5 fw-bold mb-0">{f.title}</h3>
+                    <p className="small mb-0" style={{ color: 'var(--fm-text-muted)' }}>{f.desc}</p>
+                  </Card.Body>
+                </Card>
+              </Col>
+            ))}
+          </Row>
+        </Container>
+      </section>
+
+      {/* How It Works */}
+      <section id="how-it-works" className="py-5">
+        <Container>
+          <h2 className="fm-display fw-bold h2 mb-4" style={{ color: 'var(--fm-primary)' }}>{c.how_title}</h2>
+          <Row className="g-3 g-md-4">
+            {[
+              { step: '01', icon: <Sprout size={20} />, title: 'Register Farm & Crop', desc: 'Set your verified village location, soil type, and add dedicated profiles for Cotton, Maize, or Rice.' },
+              { step: '02', icon: <ScanLine size={20} />, title: 'Check Crop Leaf', desc: 'Take or upload a leaf photo inside your crop profile to run MobileNetV3 + HSV severity scoring.' },
+              { step: '03', icon: <ShieldCheck size={20} />, title: 'Compare Guidance', desc: 'Review chemical sprays alongside organic Bio-Khaat recipes, weather rules, and precautions.' },
+              { step: '04', icon: <Calendar size={20} />, title: 'Track Until Harvest', desc: 'Log irrigation, fertilizer dates, tasks, and follow-up scans right through harvest.' },
+            ].map((s) => (
+              <Col sm={6} lg={3} key={s.step}>
+                <Card className="fm-card h-100">
+                  <Card.Body className="p-4 d-flex flex-column gap-2">
+                    <div className="d-flex justify-content-between align-items-center mb-1">
+                      <span
+                        className="rounded-circle d-inline-flex align-items-center justify-content-center"
+                        style={{ width: 42, height: 42, backgroundColor: 'var(--fm-primary)', color: '#FFFFFF' }}
+                      >
+                        {s.icon}
+                      </span>
+                      <span className="fm-display fw-bold fs-5" style={{ color: 'var(--fm-secondary)' }}>{s.step}</span>
+                    </div>
+                    <h3 className="h6 fw-bold mb-0">{s.title}</h3>
+                    <p className="small mb-0" style={{ color: 'var(--fm-text-muted)' }}>{s.desc}</p>
+                  </Card.Body>
+                </Card>
+              </Col>
+            ))}
+          </Row>
+        </Container>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-5 bg-white border-top">
+        <Container style={{ maxWidth: 860 }}>
+          <h2 className="fm-display fw-bold h2 mb-4 text-center" style={{ color: 'var(--fm-primary)' }}>
+            <HelpCircle size={24} className="me-2" />{c.faq_title}
+          </h2>
+          <Accordion defaultActiveKey="0">
+            {faqs.map((f, idx) => (
+              <Accordion.Item eventKey={String(idx)} key={f.q} className="mb-2 border rounded-4 overflow-hidden">
+                <Accordion.Header className="fw-semibold">{f.q}</Accordion.Header>
+                <Accordion.Body className="small" style={{ color: 'var(--fm-text-muted)' }}>{f.a}</Accordion.Body>
+              </Accordion.Item>
+            ))}
+          </Accordion>
+        </Container>
+      </section>
+
+      {/* Final CTA + Footer */}
+      <section className="py-5">
+        <Container>
+          <div className="fm-dark-card text-center p-4 p-md-5">
+            <h2 className="fm-display fw-bold h2 text-white mb-2">{c.cta_title}</h2>
+            <p className="text-white text-opacity-75 mb-4">{c.cta_sub}</p>
+            <Button className="btn-fm-lime px-4" onClick={() => navigate('/register')}>
+              {c.get_started} <ArrowRight size={18} className="ms-1" />
+            </Button>
           </div>
-        </section>
+        </Container>
+      </section>
 
-        {/* G. Final Call to Action */}
-        <section className="py-12 md:py-16">
-          <div className="max-w-[1200px] mx-auto px-6">
-            <div className="bg-light-primary text-light-on-primary rounded-xl px-8 py-12 md:px-14 md:py-16 flex flex-col items-center text-center gap-6">
-              <h2 className="font-display text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] font-bold text-light-on-primary max-w-2xl">
-                {dict.cta_heading}
-              </h2>
-              <p className="text-lg leading-7 text-light-on-primary/90 max-w-xl">{dict.cta_desc}</p>
-              <button
-                type="button"
-                onClick={() => navigate('/register')}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-light-surface-container-lowest text-light-primary text-sm font-semibold hover:bg-light-secondary-container transition-colors"
-              >
-                <span>{dict.cta_btn}</span>
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-              </button>
-            </div>
+      <footer className="bg-white border-top py-4">
+        <Container className="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small" style={{ color: 'var(--fm-text-muted)' }}>
+          <div className="d-flex align-items-center gap-2 fw-bold" style={{ color: 'var(--fm-primary)' }}>
+            <img src="./logo.png" alt="FarmMind AI" style={{ width: 22, height: 22, objectFit: 'contain' }} /> FarmMind AI — Cotton • Maize • Rice
           </div>
-        </section>
-      </main>
-
-      {/* H. Footer */}
-      <footer className="bg-light-surface-container-low border-t border-light-outline-variant/60 py-12 md:py-16">
-        <div className="max-w-[1200px] mx-auto px-6 flex flex-col gap-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <div className="md:col-span-5 flex flex-col gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center shrink-0">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M19.5 4.5C12.5 4.5 6.5 8.5 5.5 16.5C11.5 16.5 17.5 12.5 19.5 4.5Z" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M5.5 16.5L13.5 9.5" stroke="#A5D0B9" strokeWidth="1.8" strokeLinecap="round" />
-                    <circle cx="14.5" cy="9" r="1.5" fill="#FFFFFF" />
-                  </svg>
-                </div>
-                <span className="font-title text-lg font-semibold text-light-on-surface">FarmMind AI</span>
-              </div>
-              <p className="text-sm font-semibold text-light-primary">{dict.footer_tagline}</p>
-              <p className="text-sm text-light-on-surface-variant max-w-sm">{dict.footer_desc}</p>
-            </div>
-
-            <div className="md:col-span-2 flex flex-col gap-3">
-              <h3 className="text-sm font-semibold text-light-on-surface">{dict.footer_nav_title}</h3>
-              <ul className="flex flex-col gap-2.5 text-sm text-light-on-surface-variant">
-                <li><a href="#home" className="hover:text-light-primary">{dict.nav_home}</a></li>
-                <li><a href="#features" className="hover:text-light-primary">{dict.nav_features}</a></li>
-                <li><a href="#how-it-works" className="hover:text-light-primary">{dict.nav_how}</a></li>
-                <li><a href="#about" className="hover:text-light-primary">{dict.nav_about}</a></li>
-              </ul>
-            </div>
-
-            <div className="md:col-span-3 flex flex-col gap-3">
-              <h3 className="text-sm font-semibold text-light-on-surface">{dict.footer_feat_title}</h3>
-              <ul className="flex flex-col gap-2.5 text-sm text-light-on-surface-variant">
-                <li><a href="#features" className="hover:text-light-primary">{dict.feat1_title}</a></li>
-                <li><a href="#features" className="hover:text-light-primary">{dict.footer_feat2}</a></li>
-                <li><a href="#features" className="hover:text-light-primary">{dict.feat3_title}</a></li>
-                <li><a href="#features" className="hover:text-light-primary">{dict.footer_feat4}</a></li>
-              </ul>
-            </div>
-
-            <div className="md:col-span-2 flex flex-col gap-3">
-              <h3 className="text-sm font-semibold text-light-on-surface">{dict.footer_contact_title}</h3>
-              <ul className="flex flex-col gap-2.5 text-sm text-light-on-surface-variant">
-                <li><a href="mailto:hello@farmmind.ai" className="hover:text-light-primary">hello@farmmind.ai</a></li>
-                <li><span>{dict.footer_eng}</span></li>
-              </ul>
-            </div>
+          <div className="d-flex gap-3">
+            <button type="button" onClick={scrollToSection('features')} className="btn btn-link p-0 small text-decoration-none text-reset">Features</button>
+            <button type="button" onClick={scrollToSection('how-it-works')} className="btn btn-link p-0 small text-decoration-none text-reset">How It Works</button>
+            <button type="button" onClick={scrollToSection('faq')} className="btn btn-link p-0 small text-decoration-none text-reset">FAQ</button>
+            <span>contact@farmmind.example</span>
           </div>
-
-          <div className="pt-6 border-t border-light-outline-variant/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-light-on-surface-variant">
-            <p>{dict.footer_copy}</p>
-            <p>{dict.footer_crops}</p>
-          </div>
-        </div>
+          <div>© 2026 FarmMind AI</div>
+        </Container>
       </footer>
     </div>
   );

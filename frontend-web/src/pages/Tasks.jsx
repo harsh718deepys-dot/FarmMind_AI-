@@ -1,68 +1,98 @@
 import React, { useState } from 'react';
+import { Container, Card, Form, Button, Row, Col, Badge, Alert } from 'react-bootstrap';
 import { CheckCircle2, Plus, Bell } from 'lucide-react';
 import { useFarmMind } from '../context/FarmMindContext';
+import { requestPushNotifications, showLocalReminderNotification } from '../services/notificationService';
+import { SectionHeader } from '../components/ui/FarmUI';
 
 const Tasks = () => {
   const { reminders, toggleReminder, addReminder } = useFarmMind();
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('Irrigation');
-  const [due, setDue] = useState('Tomorrow, 7:00 AM');
+  const [notifStatus, setNotifStatus] = useState('');
 
   const handleAdd = (e) => {
     e.preventDefault();
     if (!title.trim()) return;
-    addReminder(title.trim(), category, due);
+    addReminder(title.trim(), category, 'Tomorrow, 7:00 AM');
+    showLocalReminderNotification('FarmMind Reminder Added', title.trim());
     setTitle('');
   };
 
+  const handleEnablePush = async () => {
+    try {
+      const res = await requestPushNotifications();
+      setNotifStatus(res.message + (res.token ? ` (FCM Token ready)` : ''));
+    } catch (err) {
+      setNotifStatus(err.message);
+    }
+  };
+
   return (
-    <div className="p-4 md:p-6 max-w-4xl mx-auto space-y-5 pb-24">
-      <div>
-        <h1 className="text-2xl md:text-3xl font-extrabold text-gray-900 flex items-center gap-2">
-          <Bell className="text-krishi-green" /> Farming Reminders
-        </h1>
-        <p className="text-sm text-gray-500">Irrigation, leaf monitoring, and spray schedules saved offline</p>
-      </div>
+    <Container style={{ maxWidth: 880 }} className="py-4 px-3">
+      <SectionHeader
+        title="Farming Reminders & Push Alerts"
+        subtitle="Irrigation, leaf monitoring, and spray schedules with FCM / browser notifications"
+        action={
+          <Button size="sm" className="btn-fm-secondary d-inline-flex align-items-center gap-1" onClick={handleEnablePush}>
+            <Bell size={15} /> Enable Push Alerts
+          </Button>
+        }
+      />
 
-      <form onSubmit={handleAdd} className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-        <input
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Add reminder (e.g. Check Cotton leaves)..."
-          className="sm:col-span-2 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm"
-        />
-        <select value={category} onChange={(e) => setCategory(e.target.value)} className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm">
-          <option value="Irrigation">Irrigation</option>
-          <option value="Monitoring">Monitoring</option>
-          <option value="Spray">Spray</option>
-          <option value="Fertilizer">Fertilizer</option>
-        </select>
-        <button type="submit" className="bg-krishi-green text-white font-bold rounded-xl py-2 px-4 text-sm flex items-center justify-center gap-1.5">
-          <Plus size={16} /> Add
-        </button>
-      </form>
+      {notifStatus && (
+        <Alert variant="info" dismissible onClose={() => setNotifStatus('')} className="small">
+          {notifStatus}
+        </Alert>
+      )}
 
-      <div className="space-y-2.5">
+      <Card className="fm-card border-0 mb-4">
+        <Card.Body className="p-3">
+          <Form onSubmit={handleAdd}>
+            <Row className="g-2">
+              <Col sm={6}>
+                <Form.Control value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Add reminder (e.g. Check Cotton leaves)..." />
+              </Col>
+              <Col sm={3}>
+                <Form.Select value={category} onChange={(e) => setCategory(e.target.value)}>
+                  <option value="Irrigation">Irrigation</option>
+                  <option value="Monitoring">Monitoring</option>
+                  <option value="Spray">Spray</option>
+                  <option value="Fertilizer">Fertilizer</option>
+                </Form.Select>
+              </Col>
+              <Col sm={3}>
+                <Button type="submit" className="btn-fm-primary w-100 d-inline-flex align-items-center justify-content-center gap-1">
+                  <Plus size={16} /> Add
+                </Button>
+              </Col>
+            </Row>
+          </Form>
+        </Card.Body>
+      </Card>
+
+      <div className="d-flex flex-column gap-2">
         {reminders.map((r) => (
-          <div
+          <Card
             key={r.id}
             onClick={() => toggleReminder(r.id)}
-            className={`p-4 rounded-2xl border flex items-center justify-between cursor-pointer transition-colors ${
-              r.done ? 'bg-gray-50 border-gray-100 opacity-60' : 'bg-white border-krishi-green-light shadow-sm'
-            }`}
+            className="fm-card border-0"
+            style={{ cursor: 'pointer', opacity: r.done ? 0.65 : 1 }}
           >
-            <div className="flex items-center gap-3">
-              <CheckCircle2 size={20} className={r.done ? 'text-krishi-green' : 'text-gray-300'} />
-              <div>
-                <p className={`font-bold text-sm ${r.done ? 'line-through text-gray-500' : 'text-gray-900'}`}>{r.title}</p>
-                <p className="text-xs text-gray-500">{r.category} • {r.due}</p>
+            <Card.Body className="p-3 d-flex justify-content-between align-items-center">
+              <div className="d-flex align-items-center gap-3">
+                <CheckCircle2 size={20} style={{ color: r.done ? 'var(--fm-secondary)' : '#ADB5BD' }} />
+                <div>
+                  <div className={`small fw-bold ${r.done ? 'text-decoration-line-through' : ''}`}>{r.title}</div>
+                  <div style={{ fontSize: 12, color: 'var(--fm-text-muted)' }}>{r.category} • {r.due}</div>
+                </div>
               </div>
-            </div>
-            <span className="text-xs font-bold text-krishi-green-dark">{r.done ? 'Done' : 'Pending'}</span>
-          </div>
+              <Badge pill className={r.done ? 'fm-badge-fresh' : 'fm-badge-gold'}>{r.done ? 'Done' : 'Pending'}</Badge>
+            </Card.Body>
+          </Card>
         ))}
       </div>
-    </div>
+    </Container>
   );
 };
 

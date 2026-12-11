@@ -1,199 +1,289 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Sprout, ArrowRight, UserPlus, LogIn } from 'lucide-react';
+import { Container, Card, Form, Button, Alert, InputGroup, Row, Col, Spinner } from 'react-bootstrap';
+import { Eye, EyeOff, ArrowRight, UserPlus, LogIn } from 'lucide-react';
 import { useFarmMind } from '../../context/FarmMindContext';
+import { LocationSelector } from '../../components/ui/FarmUI';
 
 const AuthPage = ({ mode = 'login' }) => {
   const navigate = useNavigate();
-  const { registerUser, loginUser } = useFarmMind();
+  const { registerUser, loginUser, language, t } = useFarmMind();
 
   const [form, setForm] = useState({
     fullName: '',
     username: '',
     age: '',
     mobile: '',
+    stateName: '',
+    district: '',
+    taluka: '',
     village: '',
+    latitude: null,
+    longitude: null,
     password: '',
     confirmPassword: '',
+    preferredLanguage: language || 'en',
   });
+  const [showPwd, setShowPwd] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   const isRegister = mode === 'register';
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
     if (isRegister) {
-      if (!form.fullName || !form.username || !form.mobile || !form.password) {
-        setError('Please fill all required fields.');
+      if (!form.fullName.trim() || !form.username.trim() || !form.password || !form.stateName || !form.district || !form.taluka || !form.village) {
+        setError(t('errRequired'));
+        return;
+      }
+      if (!/^\d{10}$/.test(form.mobile.trim())) {
+        setError(t('errMobile'));
+        return;
+      }
+      if (form.password.length < 3) {
+        setError(t('errPwdLen'));
         return;
       }
       if (form.password !== form.confirmPassword) {
-        setError('Passwords do not match.');
+        setError(t('errPwdMatch'));
         return;
       }
-      const res = registerUser(form);
-      if (!res.ok) {
-        setError(res.error);
-        return;
+      setLoading(true);
+      try {
+        const res = await registerUser(form);
+        if (!res?.ok) {
+          setError(res?.error || 'Registration failed. Please try again.');
+          return;
+        }
+        navigate('/login');
+      } catch (err) {
+        setError(err?.message || 'Registration failed. Please try again.');
+      } finally {
+        setLoading(false);
       }
-      navigate('/login');
     } else {
-      if (!form.username || !form.password) {
-        setError('Enter your username and password.');
+      if (!form.username.trim() || !form.password) {
+        setError('Please enter your username and password.');
         return;
       }
-      const res = loginUser(form.username, form.password);
-      if (!res.ok) {
-        setError(res.error);
-        return;
+      setLoading(true);
+      try {
+        const res = await loginUser(form.username, form.password);
+        if (!res?.ok) {
+          setError(res?.error || 'Login failed. Please try again.');
+          return;
+        }
+        navigate('/dashboard');
+      } catch (err) {
+        setError(err?.message || 'Login failed. Please try again.');
+      } finally {
+        setLoading(false);
       }
-      navigate('/dashboard');
     }
   };
 
   return (
-    <div className="min-h-screen bg-light-surface flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white border border-light-outline-variant/70 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-light-primary text-white flex items-center justify-center">
-            <Sprout size={22} />
-          </div>
-          <div>
-            <h1 className="font-display text-2xl font-bold text-light-on-surface">
-              {isRegister ? 'Create Farmer Account' : 'Farmer Login'}
-            </h1>
-            <p className="text-xs text-light-on-surface-variant">
-              {isRegister ? 'Register once, works offline on your device' : 'Demo account: username "ramesh", password "123"'}
-            </p>
-          </div>
-        </div>
-
-        {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 text-xs font-semibold px-3.5 py-2.5 rounded-xl">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-3.5">
-          {isRegister && (
-            <>
+    <div className="min-vh-100 d-flex align-items-center py-5" style={{ backgroundColor: 'var(--fm-bg)' }}>
+      <Container style={{ maxWidth: 540 }}>
+        <Card className="fm-card border-0 p-3 p-md-4">
+          <Card.Body>
+            <div className="d-flex align-items-center gap-3 mb-4">
+              <div
+                className="rounded-3 d-flex align-items-center justify-content-center border flex-shrink-0"
+                style={{ width: 48, height: 48, backgroundColor: '#F8F7F1', borderColor: 'var(--fm-border)' }}
+              >
+                <img src="./logo.png" alt="FarmMind AI" style={{ width: 38, height: 38, objectFit: 'contain' }} />
+              </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">Full Name</label>
-                <input
+                <h1 className="fm-display h4 fw-bold mb-0" style={{ color: 'var(--fm-primary)' }}>
+                  {isRegister ? t('createAccountTitle') : t('loginTitle')}
+                </h1>
+                <p className="small mb-0" style={{ color: 'var(--fm-text-muted)' }}>
+                  {isRegister
+                    ? 'Offline-first local account • Syncs when backend is connected'
+                    : 'Demo login: username "ramesh", password "123"'}
+                </p>
+              </div>
+            </div>
+
+            {error && (
+              <Alert variant="danger" className="py-2 small fw-semibold">
+                {error}
+              </Alert>
+            )}
+
+            <Form onSubmit={handleSubmit} noValidate>
+              {isRegister && (
+                <>
+                  <Form.Group className="mb-3" controlId="authFullName">
+                    <Form.Label className="small fw-semibold">{t('fullNameLabel')} *</Form.Label>
+                    <Form.Control
+                      type="text"
+                      required
+                      value={form.fullName}
+                      onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                      placeholder="Enter full name"
+                    />
+                  </Form.Group>
+
+                  <Row className="g-3 mb-3">
+                    <Col sm={4}>
+                      <Form.Group controlId="authAge">
+                        <Form.Label className="small fw-semibold">{t('ageLabel')}</Form.Label>
+                        <Form.Control
+                          type="number"
+                          min={18}
+                          max={99}
+                          value={form.age}
+                          onChange={(e) => setForm({ ...form, age: e.target.value })}
+                          placeholder="Age"
+                        />
+                      </Form.Group>
+                    </Col>
+                    <Col sm={8}>
+                      <Form.Group controlId="authMobile">
+                        <Form.Label className="small fw-semibold">{t('mobileLabel')} *</Form.Label>
+                        <Form.Control
+                          type="tel"
+                          required
+                          value={form.mobile}
+                          onChange={(e) => setForm({ ...form, mobile: e.target.value })}
+                          placeholder="Enter 10-digit mobile number"
+                        />
+                      </Form.Group>
+                    </Col>
+                  </Row>
+
+                  <div className="mb-3">
+                    <LocationSelector
+                      value={{
+                        state: form.stateName,
+                        district: form.district,
+                        taluka: form.taluka,
+                        village: form.village,
+                        latitude: form.latitude,
+                        longitude: form.longitude,
+                      }}
+                      onChange={(loc) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          stateName: loc.state,
+                          district: loc.district,
+                          taluka: loc.taluka,
+                          village: loc.village,
+                          latitude: loc.latitude,
+                          longitude: loc.longitude,
+                        }))
+                      }
+                    />
+                  </div>
+
+                  <Form.Group className="mb-3" controlId="authLang">
+                    <Form.Label className="small fw-semibold">{t('preferredLangLabel')}</Form.Label>
+                    <Form.Select
+                      value={form.preferredLanguage}
+                      onChange={(e) => setForm({ ...form, preferredLanguage: e.target.value })}
+                    >
+                      <option value="en">English</option>
+                      <option value="hi">हिंदी</option>
+                      <option value="mr">मराठी</option>
+                    </Form.Select>
+                  </Form.Group>
+                </>
+              )}
+
+              <Form.Group className="mb-3" controlId="authUsername">
+                <Form.Label className="small fw-semibold">{t('usernameLabel')} *</Form.Label>
+                <Form.Control
                   type="text"
                   required
-                  value={form.fullName}
-                  onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                  placeholder="e.g., Ramesh Patil"
-                  className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-light-primary"
+                  value={form.username}
+                  onChange={(e) => setForm({ ...form, username: e.target.value })}
+                  placeholder="Enter username or email (syncs Mobile & Web)"
                 />
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Age</label>
-                  <input
-                    type="number"
-                    min="18"
-                    max="99"
-                    value={form.age}
-                    onChange={(e) => setForm({ ...form, age: e.target.value })}
-                    placeholder="42"
-                    className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-light-primary"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Mobile Number</label>
-                  <input
-                    type="tel"
+              </Form.Group>
+
+              <Form.Group className="mb-3" controlId="authPassword">
+                <Form.Label className="small fw-semibold">{t('passwordLabel')} *</Form.Label>
+                <InputGroup>
+                  <Form.Control
+                    type={showPwd ? 'text' : 'password'}
                     required
-                    value={form.mobile}
-                    onChange={(e) => setForm({ ...form, mobile: e.target.value })}
-                    placeholder="9822011223"
-                    className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-light-primary"
+                    value={form.password}
+                    onChange={(e) => setForm({ ...form, password: e.target.value })}
+                    placeholder="Enter password"
                   />
-                </div>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">Village / District</label>
-                <input
-                  type="text"
-                  value={form.village}
-                  onChange={(e) => setForm({ ...form, village: e.target.value })}
-                  placeholder="Baramati, Pune"
-                  className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-light-primary"
-                />
-              </div>
-            </>
-          )}
+                  <Button
+                    variant="outline-secondary"
+                    type="button"
+                    aria-label="Toggle password visibility"
+                    onClick={() => setShowPwd((v) => !v)}
+                  >
+                    {showPwd ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </Button>
+                </InputGroup>
+              </Form.Group>
 
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Username</label>
-            <input
-              type="text"
-              required
-              value={form.username}
-              onChange={(e) => setForm({ ...form, username: e.target.value })}
-              placeholder="ramesh"
-              className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-light-primary"
-            />
-          </div>
+              {isRegister && (
+                <Form.Group className="mb-4" controlId="authConfirmPassword">
+                  <Form.Label className="small fw-semibold">{t('confirmPasswordLabel')} *</Form.Label>
+                  <InputGroup>
+                    <Form.Control
+                      type={showConfirm ? 'text' : 'password'}
+                      required
+                      value={form.confirmPassword}
+                      onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
+                      placeholder="Re-enter password"
+                    />
+                    <Button
+                      variant="outline-secondary"
+                      type="button"
+                      aria-label="Toggle confirm password visibility"
+                      onClick={() => setShowConfirm((v) => !v)}
+                    >
+                      {showConfirm ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </Button>
+                  </InputGroup>
+                </Form.Group>
+              )}
 
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Password</label>
-            <input
-              type="password"
-              required
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              placeholder="••••••"
-              className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-light-primary"
-            />
-          </div>
+              <Button type="submit" disabled={loading} className="btn-fm-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                {loading ? (
+                  <Spinner size="sm" animation="border" />
+                ) : isRegister ? (
+                  <UserPlus size={18} />
+                ) : (
+                  <LogIn size={18} />
+                )}
+                <span>{isRegister ? t('registerBtn') : t('loginBtn')}</span>
+                <ArrowRight size={16} />
+              </Button>
+            </Form>
 
-          {isRegister && (
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">Confirm Password</label>
-              <input
-                type="password"
-                required
-                value={form.confirmPassword}
-                onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
-                placeholder="••••••"
-                className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-light-primary"
-              />
+            <div className="text-center small mt-4 pt-3 border-top" style={{ color: 'var(--fm-text-muted)' }}>
+              {isRegister ? (
+                <>
+                  Already have an account?{' '}
+                  <Link to="/login" className="fw-bold text-decoration-none" style={{ color: 'var(--fm-primary)' }}>
+                    Login here
+                  </Link>
+                </>
+              ) : (
+                <>
+                  New to FarmMind AI?{' '}
+                  <Link to="/register" className="fw-bold text-decoration-none" style={{ color: 'var(--fm-primary)' }}>
+                    Create an account
+                  </Link>
+                </>
+              )}
             </div>
-          )}
-
-          <button
-            type="submit"
-            className="w-full bg-light-primary hover:bg-light-primary-container text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors"
-          >
-            {isRegister ? <UserPlus size={18} /> : <LogIn size={18} />}
-            <span>{isRegister ? 'Register Account' : 'Login to FarmMind'}</span>
-            <ArrowRight size={16} />
-          </button>
-        </form>
-
-        <div className="text-center text-xs text-gray-600 pt-2 border-t border-gray-100">
-          {isRegister ? (
-            <>
-              Already registered?{' '}
-              <Link to="/login" className="font-bold text-light-primary hover:underline">
-                Login here
-              </Link>
-            </>
-          ) : (
-            <>
-              New farmer?{' '}
-              <Link to="/register" className="font-bold text-light-primary hover:underline">
-                Create an account
-              </Link>
-            </>
-          )}
-        </div>
-      </div>
+          </Card.Body>
+        </Card>
+      </Container>
     </div>
   );
 };
